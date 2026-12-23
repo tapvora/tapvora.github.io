@@ -17,8 +17,8 @@
           u yerda reklama uchun pastdagi Monetag ishlatiladi.
 
        B) O'Z SAYTINGIZ (tapvora.github.io) — ULANGAN:
-          Mukofotli: Monetag Direct Link (zona 12195927). Provayder to'sgan bo'lsa
-          avtomatik Tapvora Games o'z reklamasi (Astro Dodge) 5 soniya ko'rsatiladi.
+          (2026-12-22) Monetag va Adsterra olib tashlangan. Mukofotli:
+          faqat Tapvora Games o'z reklamasi (Astro Dodge) 5 soniya ko'rsatiladi.
           O'yinlar orasida: o'z reklamamiz 5 soniya.
           Faqat o'z saytingizda / localhost'da ishlaydi (portallarda emas).
 
@@ -216,31 +216,13 @@
        Banner faqat menyuda ko'rinadi.                                        -->
 
   <!-- 1) Adsterra: Banner 728x90 (kompyuter uchun) -->
-  <template id="kod-adsterra-pc"><script>
-  atOptions = {
-    'key' : 'fc2e388282464c7c6d41c2e897c52f88',
-    'format' : 'iframe',
-    'height' : 90,
-    'width' : 728,
-    'params' : {}
-  };
-</script>
-<script src="https://bauval.org/22/fc2e388282464c7c6d41c2e897c52f88"></script></template>
+  <template id="kod-adsterra-pc"></template>
 
   <!-- 2) Adsterra: Banner 320x50 (telefon uchun) -->
-  <template id="kod-adsterra-telefon"><script>
-  atOptions = {
-    'key' : '96c58bd3b1d006f7de6de8b5dbfec296',
-    'format' : 'iframe',
-    'height' : 50,
-    'width' : 320,
-    'params' : {}
-  };
-</script>
-<script src="https://bauval.org/22/96c58bd3b1d006f7de6de8b5dbfec296"></script></template>
+  <template id="kod-adsterra-telefon"></template>
 
   <!-- 3) Monetag: In-Page Push (Astro Dodge saytidagi bilan bir xil kod) -->
-  <template id="kod-monetag-inpage"><script>(function(s){s.dataset.zone='12159717',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script></template>
+  <template id="kod-monetag-inpage"></template>
 
   <!-- ======================================================================= -->
 
@@ -524,14 +506,14 @@
     //    Mukofotli: avval Monetag Direct Link tekshiriladi. Internet provayderi uni to'sgan
     //    bo'lsa — Tapvora Games o'z reklamasi (Astro Dodge) 5 soniya ko'rsatiladi.
     //    O'yinlar orasida: Tapvora Games reklamasi 5 soniya.
-    var MONETAG_DIRECT_LINK = 'https://uplcm.com/4/12195927';
+    var MONETAG_DIRECT_LINK = ''; // 2026-12-22: tashqi reklama olib tashlandi, faqat o'z reklamamiz
     var OWN_SITE = !GM_MODE && (/(^|\.)tapvora\.github\.io$/.test(location.hostname) ||
                    location.hostname === 'localhost' || location.hostname === '127.0.0.1');
     var MIN_AWAY_MS = 5000;     // Monetag tabida kamida shuncha
     var HOUSE_AD_SEC = 5;       // o'z reklamamiz davomiyligi
 
     // Monetag domeni ochiladimi? (to'silgan bo'lsa fetch xato beradi)
-    var monetagOk = null;
+    var monetagOk = MONETAG_DIRECT_LINK ? null : false;
     function probeMonetag() {
       if (monetagOk !== null) return Promise.resolve(monetagOk);
       return new Promise(function (res) {
