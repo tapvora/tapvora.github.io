@@ -72,8 +72,8 @@
     companyName: "Tapvora Games",
     productName: "Astro Dodge",
     productVersion: "1.0.1",
-    // kompyuterda (keng oyna) 1x, telefonda 1.5x gacha: piksel soni kamroq = qotish yo'q
-    devicePixelRatio: Math.min(window.devicePixelRatio || 1, window.innerWidth > window.innerHeight ? 1 : 1.5)
+    // ekranning o'z aniqligi (1.5x gacha): sekin qurilmada o'yin o'zi kamaytiradi (GameManager.Quality.cs)
+    devicePixelRatio: Math.min(window.devicePixelRatio || 1, 1.5)
   };
 
   var script = document.createElement('script');
