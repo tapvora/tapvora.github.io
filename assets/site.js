@@ -78,6 +78,13 @@ if(q){
   $$(".seg").forEach(function(g){g.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;f[g.dataset.f]=b.dataset.v;$$("button",g).forEach(function(x){x.setAttribute("aria-pressed",x===b)});run()})});
 }
 
+/* gameplay clips: play only while visible; stay paused for reduced motion, data saver or after the visitor's pause */
+(function(){var vs=$$("video[data-v]");if(!vs.length)return;var con=navigator.connection||{},still=w.matchMedia("(prefers-reduced-motion:reduce)").matches||con.saveData||!("IntersectionObserver" in w);
+  function st(v){v.nextElementSibling.setAttribute("aria-pressed",v.paused)}
+  function go(v){var p=v.play();if(p)p.catch(function(){st(v)})}
+  vs.forEach(function(v){v.held=still;["play","pause"].forEach(function(n){v.addEventListener(n,function(){st(v)})});st(v);
+    v.nextElementSibling.addEventListener("click",function(){v.held=!v.paused;v.paused?go(v):v.pause()})});
+  if(!still){var o=new IntersectionObserver(function(es){es.forEach(function(x){var v=x.target;if(!x.isIntersecting)v.pause();else if(!v.held)go(v)})},{threshold:.25});vs.forEach(function(v){o.observe(v)})}})();
 /* copy + share */
 function copy(text,btn){var b=$("b",btn),old=b.textContent;function ok(){b.textContent=btn.dataset.done;setTimeout(function(){b.textContent=old},1800)}
   if(navigator.clipboard)navigator.clipboard.writeText(text).then(ok,function(){});

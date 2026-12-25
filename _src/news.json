@@ -1,14 +1,104 @@
 [
- {"slug":"yangi-sayt","date":"2026-12-25","category":{"uz":"Studiya","ru":"Студия","en":"Studio"},"cover":"/assets/hero.jpg",
-  "title":{"uz":"Tapvora'ning yangi uyi","ru":"Новый дом Tapvora","en":"A new home for Tapvora"},
-  "summary":{"uz":"Barcha o'yinlarimiz va studiya xizmatlari endi bitta saytda.","ru":"Все наши игры и услуги студии теперь на одном сайте.","en":"All our games and studio services now live on one site."},
-  "body":{"uz":["Shu paytgacha o'yinlarimiz va xizmatlarimiz alohida sahifalarda edi. Endi hammasi bir joyda: o'yinlar, studiya xizmatlari va yangiliklar.","Sayt o'zbek, rus va ingliz tillarida ishlaydi. Bosh sahifadagi sayyora esa oddiy rasm emas: u logomizning real vaqtda chiziladigan 3D ko'rinishi."],
-   "ru":["Раньше наши игры и услуги жили на отдельных страницах. Теперь всё в одном месте: игры, услуги студии и новости.","Сайт работает на узбекском, русском и английском. А планета на главной — не картинка, а наш логотип, который рисуется в 3D в реальном времени."],
-   "en":["Until now our games and services lived on separate pages. Now everything is in one place: games, studio services and news.","The site works in Uzbek, Russian and English. And the planet on the home page isn't a picture: it's our logo, drawn in 3D in real time."]}},
- {"slug":"astro-dodge-yangilanish","date":"2026-12-23","category":{"uz":"Yangilanish","ru":"Обновление","en":"Update"},"cover":"/assets/games/astro-dodge.jpg",
-  "title":{"uz":"Astro Dodge: yangi kemalar va grafika","ru":"Astro Dodge: новые корабли и графика","en":"Astro Dodge: new ships and graphics"},
-  "summary":{"uz":"Brauzer versiyasi yangilandi: turli qobiliyatli kemalar, yangilangan grafika va interfeys.","ru":"Обновлена браузерная версия: корабли с разными способностями, новая графика и интерфейс.","en":"The browser version is updated: ships with different abilities, refreshed graphics and interface."},
-  "body":{"uz":["Astro Dodge'ning brauzer versiyasiga yangi kemalar qo'shildi. Ularning har biri o'z qobiliyatiga ega, shuning uchun parvoz uslubi ham o'zgaradi.","Grafika va interfeys ham yangilandi. O'yinni hoziroq brauzerda o'ynash mumkin, Google Play versiyasi esa tez orada."],
-   "ru":["В браузерной версии Astro Dodge появились новые корабли. У каждого своя способность, поэтому меняется и стиль полёта.","Графика и интерфейс тоже обновлены. Играть можно уже сейчас в браузере, а версия для Google Play скоро выйдет."],
-   "en":["The browser version of Astro Dodge has new ships. Each one has its own ability, so the way you fly changes too.","Graphics and interface are refreshed as well. You can play in your browser right now, and the Google Play version is coming soon."]}}
+ {
+  "slug": "astro-dodge-3d-boss",
+  "date": "2026-12-25",
+  "category": {
+   "uz": "Yangilanish",
+   "ru": "Обновление",
+   "en": "Update"
+  },
+  "cover": "/assets/games/astro-dodge.jpg",
+  "title": {
+   "uz": "Astro Dodge'da yangi 3D boss",
+   "ru": "В Astro Dodge новый 3D-босс",
+   "en": "A new 3D boss in Astro Dodge"
+  },
+  "summary": {
+   "uz": "Brauzer versiyasi 40% yengillashdi va o'yin boshlanishi osonlashdi.",
+   "ru": "Браузерная версия стала легче на 40%, а начинать играть теперь проще.",
+   "en": "The browser version is 40% lighter and the start is easier."
+  },
+  "body": {
+   "uz": [
+    "Astro Dodge'ning brauzer versiyasiga yangi 3D boss qo'shildi.",
+    "O'yin endi tezroq ochiladi: yuklanadigan hajm 17,9 MB dan 10,7 MB ga tushdi. O'yin boshi ham yangi o'yinchilar uchun osonlashtirildi."
+   ],
+   "ru": [
+    "В браузерной версии Astro Dodge появился новый 3D-босс.",
+    "Игра открывается быстрее: размер загрузки уменьшился с 17,9 до 10,7 МБ. Начало игры тоже стало проще для новичков."
+   ],
+   "en": [
+    "The browser version of Astro Dodge has a new 3D boss.",
+    "The game also opens faster: the download went from 17.9 MB to 10.7 MB. The opening is gentler on new players too."
+   ]
+  }
+ },
+ {
+  "slug": "yangi-sayt",
+  "date": "2026-12-25",
+  "category": {
+   "uz": "Studiya",
+   "ru": "Студия",
+   "en": "Studio"
+  },
+  "cover": "/assets/hero.jpg",
+  "title": {
+   "uz": "Tapvora'ning yangi uyi",
+   "ru": "Новый дом Tapvora",
+   "en": "A new home for Tapvora"
+  },
+  "summary": {
+   "uz": "Barcha o'yinlarimiz va studiya xizmatlari endi bitta saytda.",
+   "ru": "Все наши игры и услуги студии теперь на одном сайте.",
+   "en": "All our games and studio services now live on one site."
+  },
+  "body": {
+   "uz": [
+    "Shu paytgacha o'yinlarimiz va xizmatlarimiz alohida sahifalarda edi. Endi hammasi bir joyda: o'yinlar, studiya xizmatlari va yangiliklar.",
+    "Sayt o'zbek, rus va ingliz tillarida ishlaydi. Bosh sahifadagi sayyora esa oddiy rasm emas: u logomizning real vaqtda chiziladigan 3D ko'rinishi."
+   ],
+   "ru": [
+    "Раньше наши игры и услуги жили на отдельных страницах. Теперь всё в одном месте: игры, услуги студии и новости.",
+    "Сайт работает на узбекском, русском и английском. А планета на главной — не картинка, а наш логотип, который рисуется в 3D в реальном времени."
+   ],
+   "en": [
+    "Until now our games and services lived on separate pages. Now everything is in one place: games, studio services and news.",
+    "The site works in Uzbek, Russian and English. And the planet on the home page isn't a picture: it's our logo, drawn in 3D in real time."
+   ]
+  }
+ },
+ {
+  "slug": "astro-dodge-yangilanish",
+  "date": "2026-12-23",
+  "category": {
+   "uz": "Yangilanish",
+   "ru": "Обновление",
+   "en": "Update"
+  },
+  "cover": "/assets/games/astro-dodge.jpg",
+  "title": {
+   "uz": "Astro Dodge: yangi kemalar va grafika",
+   "ru": "Astro Dodge: новые корабли и графика",
+   "en": "Astro Dodge: new ships and graphics"
+  },
+  "summary": {
+   "uz": "Brauzer versiyasi yangilandi: turli qobiliyatli kemalar, yangilangan grafika va interfeys.",
+   "ru": "Обновлена браузерная версия: корабли с разными способностями, новая графика и интерфейс.",
+   "en": "The browser version is updated: ships with different abilities, refreshed graphics and interface."
+  },
+  "body": {
+   "uz": [
+    "Astro Dodge'ning brauzer versiyasiga yangi kemalar qo'shildi. Ularning har biri o'z qobiliyatiga ega, shuning uchun parvoz uslubi ham o'zgaradi.",
+    "Grafika va interfeys ham yangilandi. O'yinni hoziroq brauzerda o'ynash mumkin, Google Play versiyasi esa tez orada."
+   ],
+   "ru": [
+    "В браузерной версии Astro Dodge появились новые корабли. У каждого своя способность, поэтому меняется и стиль полёта.",
+    "Графика и интерфейс тоже обновлены. Играть можно уже сейчас в браузере, а версия для Google Play скоро выйдет."
+   ],
+   "en": [
+    "The browser version of Astro Dodge has new ships. Each one has its own ability, so the way you fly changes too.",
+    "Graphics and interface are refreshed as well. You can play in your browser right now, and the Google Play version is coming soon."
+   ]
+  }
+ }
 ]

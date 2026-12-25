@@ -14,7 +14,7 @@ def fix(o):
     return o
 def deep(o): return uz(o) if isinstance(o,str) else [deep(v) for v in o]
 T,STEPS,G,FAQ=fix(T),fix(STEPS),fix(G),fix(FAQ)
-WK,PR,SK,CASE=fix(work.W),fix(work.P),fix(work.SK),fix(work.CASE);T["portfolio"]=WK["nav"]
+WK,PR,SK,CASE=fix(work.W),fix(work.P),fix(work.SK),fix(work.CASE);OFF=fix(work.OFF);T["portfolio"]=WK["nav"]
 ALL=fix(json.loads((SRC/"games.json").read_text()));GAMES=[g for g in ALL if not g.get("teaser")];TEASER=[g for g in ALL if g.get("teaser")]
 NEWS=sorted(fix(json.loads((SRC/"news.json").read_text())),key=lambda n:n["date"],reverse=True)
 TG="https://t.me/tapvora_admin"
@@ -114,6 +114,12 @@ def phead(title,sub,extra=""):
 def cta(l):
     t=lambda k:e(T[k][l])
     return f'<section class="wrap"><div class="cta" data-r><div><h2>{t("ctaT")}</h2><p>{t("ctaP")}</p></div><a class="btn p big" href="{url(l,"contact.html")}">{t("contactUs")}{ic("arrow-right")}</a></div></section>'
+def clip(k,l,cls="",lazy=True):
+    v=(OUT/f"assets/video/{k}.mp4") if k else None
+    if not k or not v.exists(): return ""
+    a,b=(540,960) if k=="astro" else (960,540)
+    return f'<div class="clip {cls} {"pt" if k=="astro" else ""}"><video muted loop playsinline preload="none" poster="/assets/video/{k}.jpg" width="{a}" height="{b}" aria-label="{e(WK["vid"][l])}" data-v><source src="/assets/video/{k}.mp4" type="video/mp4"></video><button type="button" class="vp" data-vp aria-pressed="false" aria-label="{e(WK["pause"][l])}">{ic("pause")}{ic("play")}</button></div>'
+def cvu(l): return f"/assets/cv/Shoxjaxon-Ernazarov-CV-{l}.pdf"
 def founder(l):
     w=lambda k:e(WK[k][l])
     return f'<section class="wrap"><div class="fnd" data-r><div class="fart" aria-hidden="true">'+"".join(f'<img src="/assets/{x}-640.jpg" alt="" loading="lazy" width="640" height="360">' for x in("games/royal-run","work/signal-1","games/astro-dodge","work/sharp-1"))+f'</div><div class="ftx"><h2>{w("founder")}</h2><p class="lead">{w("founderP")}</p><a class="btn o" href="{url(l,"portfolio.html")}">{w("toWork")}{ic("arrow-right")}</a></div></div></section>'
@@ -171,6 +177,7 @@ for l in LANGS:
         body=f'''<article class="gd" style="--ac:{g["accent"]}"><section class="gh">{art(g,eager=True)}<div class="veil"></div><div class="wrap"><h1>{logo(g,False)}</h1><p class="lead">{e(g["short"][l])}</p>{chips(g,l)}{buttons(g,l,False)}</div></section>
 <section class="wrap gi"><div><h2>{t("aboutGame")}</h2><p class="lead">{e(g["description"][l])}</p><p><a class="more" href="{url(l,"work/"+g["slug"]+".html")}">{e(WK["how"][l])}{ic("arrow-right")}</a></p>{share(l)}</div>
 <div><h2>{t("inside")}</h2><ul class="feat">{"".join(f"<li>{ic('check')}{e(x)}</li>" for x in g["features"][l])}</ul></div></section>
+{f'<section class="wrap"><figure class="wclip{" ft" if g["slug"]=="astro-dodge" else ""}">{clip(work.CLIP.get(g["slug"]),l)}</figure></section>' if clip(work.CLIP.get(g["slug"]),l) else ""}
 {f'<section class="wrap"><h2>{t("modes")}</h2><ol class="modes">'+"".join(f"<li data-r>{e(x)}</li>" for x in g["modes"][l])+'</ol></section>' if g.get("modes") else ''}
 <section class="wrap"><h2>{t("controls")}</h2><dl class="ctl">{"".join(f"<div><dt>{e(a[l])}</dt><dd>{e(b[l])}</dd></div>" for a,b in g["controls"])}<div><dt>{t("languages")}</dt><dd>{", ".join(g["languages"])}</dd></div></dl></section>
 <a class="next" href="{url(l,"game/"+nx["slug"]+".html")}" style="--ac:{nx["accent"]}">{art(nx)}<span class="veil"></span><span class="wrap"><small>{t("nextGame")}</small><b>{e(nx["title"])}{ic("arrow-right")}</b></span></a></article>'''
@@ -192,12 +199,15 @@ for l in LANGS:
     def case(p):
         g=next((x for x in GAMES if x["slug"]==p.get("game")),None)
         pics=([(f"/assets/games/{g['slug']}","-1280")] if g else [])+[(f"/assets/{x}","") for x in p["img"]];pics=pics[:3]
-        im="".join(f'<figure data-r><img src="{b}{suf}.jpg" srcset="{b}-640.jpg 640w, {b}{suf}.jpg 1280w" sizes="(min-width:1000px) 760px, 100vw" alt="{e(p["title"])}" width="1280" height="720" loading="lazy">{f"<figcaption>{p['cap'][i]}</figcaption>" if p.get("cap",{}).get(i) else ""}</figure>' for i,(b,suf) in enumerate(pics))
+        cl=work.CLIP.get(p["id"]);cm=f'<figure data-r class="fc{" ft" if cl=="astro" else ""}">{clip(cl,l)}</figure>' if cl and clip(cl,l) else ""
+        if cm: pics=pics[:1] if cl=="astro" else pics[1:]
+        im=cm+"".join(f'<figure data-r><img src="{b}{suf}.jpg" srcset="{b}-640.jpg 640w, {b}{suf}.jpg 1280w" sizes="(min-width:1000px) 760px, 100vw" alt="{e(p["title"])}" width="1280" height="720" loading="lazy">{f"<figcaption>{p['cap'][i]}</figcaption>" if p.get("cap",{}).get(i) else ""}</figure>' for i,(b,suf) in enumerate(pics))
         more=f'<a class="btn o" href="{url(l,"work/"+p["id"]+".html")}">{w("how")}{ic("arrow-right")}</a>';act='<div class="btns">'+(f'<a class="btn p" href="{g["playUrl"]}">{ic("play")}{t("play")}</a>' if g else "")+more+'</div>'
         return f'<article class="case many" id="{p["id"]}"><div class="ci"><ul class="chips"><li>{e(p["genre"][l])}</li>{f"""<li class="gp">{w("dev")}</li>""" if p.get("dev") else ""}</ul><h3><a href="{url(l,"work/"+p["id"]+".html")}">{e(p["title"])}</a></h3><p>{e(p["text"][l])}</p><h4>{w("tech")}</h4><ul class="feat">{"".join(f"<li>{ic('check')}<span>{e(x)}</span></li>" for x in p["tech"][l])}</ul><ul class="stk" aria-label="{w("stack")}">{"".join(f"<li>{x}</li>" for x in p["stack"])}</ul>{act}</div><div class="cm">{im}</div></article>'
     strip="".join(f'<img src="/assets/{x}-640.jpg" alt="" width="640" height="360">' for x in["work/silk-1","work/signal-1","work/astro-1","work/sharp-1","work/royal-1","work/signal-2"])
-    body=f'''<section class="who"><div class="wrap"><p class="place">{w("role")}</p><h1>{lines(work.NAME.split(" "))}</h1><p class="lead">{w("lead")}</p><div class="btns"><a class="btn p" href="#projects">{w("see")}</a><a class="btn o" {ext(TG)}>{ic("send")}{w("write")}</a>{li}</div><p class="avail">{w("open")}</p></div><div class="strip" aria-hidden="true"><div>{strip}</div><div>{strip}</div></div></section>
+    body=f'''<section class="who"><div class="wrap wg"><div><p class="place">{w("role")}</p><h1>{lines(work.NAME.split(" "))}</h1><p class="lead">{w("lead")}</p><div class="btns"><a class="btn p" href="#projects">{w("see")}</a><a class="btn o" {ext(TG)}>{ic("send")}{w("write")}</a><a class="btn o" href="{cvu(l)}" download>{ic("download")}{w("cv")}</a>{li}</div><p class="avail">{w("open")}</p></div><div class="reel">{clip("silk",l,"wide")}{clip("astro",l,"tall")}</div></div><div class="strip" aria-hidden="true"><div>{strip}</div><div>{strip}</div></div></section>
 <section class="wrap" id="projects"><div class="sh"><h2 data-r>{w("projects")}</h2><p class="lead" data-r>{w("projectsP")}</p></div>{"".join(case(p) for p in PR)}</section>
+<section class="wrap"><div class="sh"><h2 data-r>{w("offT")}</h2><p class="lead" data-r>{w("offP")}</p></div><div class="offs">{"".join(f"""<a class="off" data-r href="{url(l,"work/"+k+".html")}"><h3>{e(a[l])}</h3><p>{e(b[l])}</p><span>{w("proof")}: {next(x["title"] for x in PR if x["id"]==k)}{ic("arrow-right")}</span></a>""" for a,b,k in OFF)}</div></section>
 <section class="wrap phil"><div class="pl"><h2 data-r>{w("skills")}</h2></div><dl class="sk">{"".join(f"""<div data-r><dt>{e(a[l])}</dt><dd>{"".join(f"<span>{x}</span>" for x in b)}</dd></div>""" for a,b in SK)}</dl></section>
 <section class="wrap duo" id="ai"><article data-r><h2>{w("aiT")}</h2><p>{w("aiP")}</p></article><article data-r><h2>{w("other")}</h2><p>{w("otherP")}</p><a class="more" href="{url(l,"services.html")}">{t("allServices")}{ic("arrow-right")}</a></article></section>
 <section class="wrap"><div class="cta" data-r><div><h2>{w("ctaT")}</h2><p>{w("ctaP")}</p></div><div class="btns"><a class="btn p big" {ext(TG)}>{ic("send")}{w("write")}</a><a class="btn o big" href="mailto:{MAIL}">{ic("mail")}{t("cMail")}</a>{li}</div></div><p class="cred"><b>{w("credits")}.</b> {e(work.CREDITS)}</p></section>'''
@@ -213,7 +223,7 @@ for l in LANGS:
 <section class="wrap goal"><h2 data-r>{w("task")}</h2><p data-r>{e(c["task"][l])}</p></section>
 <section class="wrap nums">{"".join(f"<div data-r><b>{tx(a)}</b><span>{tx(b)}</span></div>" for a,b in c["nums"])}</section>
 <section class="wrap"><h2 class="ps" data-r>{w("probs")}</h2>{"".join(f"""<div class="pbl" data-r><div><small>{w("pb")}</small><h3>{e(a[l])}</h3></div><div><small>{w("sl")}</small><p>{e(b[l])}</p></div></div>""" for a,b in c["ps"])}</section>
-<section class="wrap"><h2 class="ps" data-r>{w("screens")}</h2><div class="gal n{len(pics)}">{"".join(f"""<figure data-r><img src="/assets/{x}.jpg" srcset="/assets/{x}-640.jpg 640w, /assets/{x}.jpg 1280w" sizes="(min-width:900px) 760px, 100vw" alt="{e(p["title"])}" width="1280" height="720" loading="lazy">{"<figcaption>Unreal Engine 5</figcaption>" if "-ue-" in x else ""}</figure>""" for x in pics)}</div>{f"""<p class="cred">{e(work.CREDITS)}</p>""" if p["id"]=="last-signal" else ""}<div class="wsh">{share(l)}<a class="more" href="{url(l,"portfolio.html")}#ai">{w("aiL")}</a></div></section>
+<section class="wrap"><h2 class="ps" data-r>{w("screens")}</h2>{f"""<figure class="wclip{" ft" if work.CLIP.get(p["id"])=="astro" else ""}" data-r>{clip(work.CLIP.get(p["id"]),l)}</figure>""" if clip(work.CLIP.get(p["id"]),l) else ""}<div class="gal n{len(pics)}">{"".join(f"""<figure data-r><img src="/assets/{x}.jpg" srcset="/assets/{x}-640.jpg 640w, /assets/{x}.jpg 1280w" sizes="(min-width:900px) 760px, 100vw" alt="{e(p["title"])}" width="1280" height="720" loading="lazy">{"<figcaption>Unreal Engine 5</figcaption>" if "-ue-" in x else ""}</figure>""" for x in pics)}</div>{f"""<p class="cred">{e(work.CREDITS)}</p>""" if p["id"]=="last-signal" else ""}<div class="wsh">{share(l)}<a class="more" href="{url(l,"portfolio.html")}#ai">{w("aiL")}</a></div></section>
 <section class="wrap"><div class="cta" data-r><div><h2>{w("help")}</h2><p>{e(c["help"][l])}</p></div><div class="btns"><a class="btn p big" {ext(TG)}>{ic("send")}{w("write")}</a>{li}</div></div></section>
 <section class="wrap"><a class="nx" href="{url(l,"work/"+nx["id"]+".html")}"><small>{w("nextW")}</small><b>{e(nx["title"])}{ic("arrow-right")}</b></a></section></article>'''
         page(l,f"work/{p['id']}.html",f"{p['title']}: {WK['how'][l].lower()} — {work.NAME}",p["text"][l],body,nav="portfolio",og="work-"+p["id"],otype="article",

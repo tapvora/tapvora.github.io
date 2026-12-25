@@ -110,3 +110,42 @@ CASE={
 }
 for p in P: p["img"]=CASE[p["id"]]["pic"][:3] if p["id"]!="last-signal" else p["img"]
 _o=["astro-dodge","last-signal","sharp-shooter","silk-road-rumble","royal-run"];P.sort(key=lambda p:_o.index(p["id"]))
+
+# ---- offers: every promise points to a project that proves it
+W.update({
+"offT":L("Nimada yordam bera olaman","Чем могу помочь","What I can help with"),"offP":L("Har bir gapning isboti bor: yonidagi loyihani ochib ko'ring.","За каждым пунктом стоит готовая работа: откройте проект рядом.","Every point is backed by real work: open the project next to it."),
+"proof":L("Isboti","Пример","Proof"),"cv":L("CV yuklab olish","Скачать CV","Download CV"),"vid":L("O'yin videosi","Видео игры","Gameplay video"),
+"cvSum":L("O'yin dasturchisi. Uchta o'yinim brauzerda ishlayapti, yana ikkitasi ustida ishlayapman. Onlayn rejim, brauzer va Android versiyalari hamda do'konga chiqarish bo'yicha tajribam bor.",
+ "Разработчик игр. Три мои игры уже работают в браузере, ещё над двумя я работаю. Есть опыт сетевых режимов, версий для браузера и Android и подготовки к публикации в магазине.",
+ "Game developer with three games live in the browser and two more in development. Hands-on with multiplayer, browser and Android builds, and store release."),
+"cvLive":L("O'ynash","Играть","Play"),
+})
+OFF=[
+(L("Unity'da o'yin yoki prototip","Игра или прототип на Unity","A Unity game or prototype"),L("G'oyadan o'ynaladigan versiyagacha: mexanika, darajalar, interfeys, saqlash, do'kon.","От идеи до играбельной версии: механика, уровни, интерфейс, сохранения, магазин.","From idea to a playable build: mechanics, levels, UI, saves and an in-game shop."),"astro-dodge"),
+(L("Multiplayer va onlayn rejim","Мультиплеер и онлайн","Multiplayer and online modes"),L("LAN, brauzer va telefon o'rtasidagi aloqa, uzilgan o'yinchining qaytishi.","LAN, связь браузера и телефона, возвращение отключившегося игрока.","LAN, browser-to-phone links and bringing dropped players back."),"royal-run"),
+(L("Brauzer va Android versiyasi","Версии для браузера и Android","Browser and Android builds"),L("WebGL yig'masi, hajmni kamaytirish, sensorli boshqaruv, Google Play va reklama.","Сборка WebGL, уменьшение размера, сенсорное управление, Google Play и реклама.","WebGL builds, smaller downloads, touch controls, Google Play and ads."),"astro-dodge"),
+(L("Unreal Engine va C++","Unreal Engine и C++","Unreal Engine and C++"),L("Transport fizikasi, missiyalar, haqiqiy relyefdan xarita.","Физика техники, миссии, карты по реальному рельефу.","Vehicle physics, missions and maps built from real terrain."),"last-signal"),
+(L("Dushman va botlar aqli","Поведение врагов и ботов","Enemy and bot AI"),L("Yo'l topish, ko'rish va eshitish, turli qiyinlik darajalari.","Поиск пути, зрение и слух, разные уровни сложности.","Pathfinding, sight and hearing, and several difficulty levels."),"sharp-shooter"),
+(L("Tadbir va do'stlar uchun o'yin","Игра для события или компании","Party and event games"),L("Bitta ekran, telefonlar esa pult. O'rnatish shart emas.","Один экран, а телефоны вместо геймпадов. Без установки.","One screen with phones as controllers. Nothing to install."),"silk-road-rumble"),
+]
+CLIP={"astro-dodge":"astro","royal-run":"royal","silk-road-rumble":"silk"}
+W["pause"]=L("Videoni to'xtatish","Остановить видео","Pause video")
+W["city"]=L("Toshkent, O'zbekiston","Ташкент, Узбекистан","Tashkent, Uzbekistan")
+# CV bullets: must make sense on their own
+CVB={
+"astro-dodge":L(["Brauzer versiyasi hajmi 40% kamaytirildi: 17,9 MB dan 10,7 MB ga.","Google Play'ga tayyorlandi: 12 sinovchi bilan 14 kunlik yopiq sinov, yosh reytingi, maxfiylik hujjatlari.","LevelPlay orqali 4 ta reklama tarmog'i va Yevropa uchun rozilik oynasi (UMP) ulandi."],
+ ["Размер браузерной версии уменьшен на 40%: с 17,9 до 10,7 МБ.","Подготовлена к Google Play: 14 дней закрытого теста с 12 тестировщиками, возрастной рейтинг, документы о приватности.","Через LevelPlay подключены 4 рекламные сети и окно согласия UMP для Европы."],
+ ["Cut the browser download by 40%, from 17.9 MB to 10.7 MB.","Prepared it for Google Play: 14-day closed test with 12 testers, age rating and privacy documents.","Integrated four ad networks through LevelPlay, plus the UMP consent form for Europe."]),
+"last-signal":L(["Unreal Engine 5'da C++ bilan (taxminan 8 700 qator) samolyot fizikasi, raketalar, missiyalar va LAN co-op yaratildi.","Ochiq relyef va sun'iy yo'ldosh ma'lumotlaridan uchta haqiqiy hudud xaritasi qurildi.","Hozir o'yin Unity 6'da qayta qurilmoqda."],
+ ["На Unreal Engine 5 и C++ (около 8 700 строк) созданы физика самолёта, ракеты, миссии и кооператив по LAN.","По открытым данным рельефа и спутниковым снимкам построены карты трёх реальных регионов.","Сейчас игра пересобирается на Unity 6."],
+ ["Built jet physics, missiles, missions and LAN co-op in Unreal Engine 5 with about 8,700 lines of C++.","Turned open elevation and satellite data into maps of three real regions.","Now rebuilding the game in Unity 6."]),
+"sharp-shooter":L(["Tayyor paketsiz, C# TCP soketlarda LAN multiplayer: jon, zarar va xaridni host hisoblaydi.","O'yinchi uzilsa, o'yin pauzaga o'tadi va u qaytgach o'sha joydan davom etadi.","Qadam va otishni eshitadigan botlar, uch qiyinlik darajasi."],
+ ["LAN-мультиплеер без готовых пакетов, на TCP-сокетах C#: здоровье, урон и покупки считает хост.","При отключении игрока матч встаёт на паузу и продолжается с того же места.","Боты, которые слышат шаги и выстрелы, три уровня сложности."],
+ ["Host-authoritative LAN multiplayer on raw C# TCP sockets, without a networking package.","The match pauses when a player drops and resumes from the same spot when they return.","Bots that react to footsteps and gunfire, with three difficulty levels."]),
+"silk-road-rumble":L(["Telefonlar QR kod va MQTT orqali pultga aylanadigan, beshta mini-o'yinli turnir.","Bo'sh joylarni botlar egallaydi, shuning uchun bir kishi ham o'ynay oladi."],
+ ["Турнир из пяти мини-игр, где телефоны становятся геймпадами через QR-код и MQTT.","Свободные места занимают боты, поэтому играть можно и в одиночку."],
+ ["A five-game tournament where phones become controllers through a QR code and MQTT.","Bots fill empty seats, so it also works for a single player."]),
+"royal-run":L(["Kompyuter va telefon o'rtasida 4 kishigacha onlayn poyga, brauzerning o'zida.","Xona egasi oynani almashtirganda aloqa uzilishi tuzatildi, 20 soniyagacha qayta ulanish qo'shildi.","Tarmoq kodi uchta haqiqiy serverda 43 ta tekshiruvdan o'tkazildi."],
+ ["Онлайн-забег до 4 игроков между компьютером и телефоном прямо в браузере.","Исправлен обрыв связи при переключении вкладки хостом, добавлено переподключение до 20 секунд.","Сетевой код прошёл 43 проверки на трёх реальных серверах."],
+ ["In-browser online race for up to four players across computers and phones.","Fixed the connection drop when the host switched tabs and added reconnection for up to 20 seconds.","Ran the network code through 43 checks on three real servers."]),
+}
