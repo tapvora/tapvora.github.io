@@ -85,7 +85,7 @@ function copy(text,btn){var b=$("b",btn),old=b.textContent;function ok(){b.textC
 $$("[data-share]").forEach(function(b){b.addEventListener("click",function(){
   var can=$('link[rel="canonical"]'),u=can?can.href:location.href,k=b.dataset.share;if(k==="copy")return copy(u,b);
   var U=encodeURIComponent(u),t=encodeURIComponent(d.title);
-  w.open({tg:"https://t.me/share/url?url="+U+"&text="+t,x:"https://twitter.com/intent/tweet?url="+U+"&text="+t,fb:"https://www.facebook.com/sharer/sharer.php?u="+U}[k],"_blank","noopener")})});
+  w.open({li:"https://www.linkedin.com/sharing/share-offsite/?url="+U,tg:"https://t.me/share/url?url="+U+"&text="+t,x:"https://twitter.com/intent/tweet?url="+U+"&text="+t,fb:"https://www.facebook.com/sharer/sharer.php?u="+U}[k],"_blank","noopener")})});
 
 /* contact brief → a ready Telegram message */
 var form=$("#brief");
