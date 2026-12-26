@@ -18,6 +18,9 @@ WK,PR,SK,CASE=fix(work.W),fix(work.P),fix(work.SK),fix(work.CASE);OFF=fix(work.O
 ALL=fix(json.loads((SRC/"games.json").read_text()));GAMES=[g for g in ALL if not g.get("teaser")];TEASER=[g for g in ALL if g.get("teaser")]
 NEWS=sorted(fix(json.loads((SRC/"news.json").read_text())),key=lambda n:n["date"],reverse=True)
 TG="https://t.me/tapvora_admin"
+BOT="https://t.me/tapvora_studio_bot"
+# bot service keys, in the same order as G in text.py
+KEYS=iter("sayt ilova panel dokon bot tolov crm mobil unity play grafika maxfiylik logo kontent".split())
 SOC=[("telegram","Telegram","https://t.me/tapvoragames"),("youtube","YouTube","https://www.youtube.com/@tapvoragames"),("instagram","Instagram","https://www.instagram.com/tapvoragames"),("x","X","https://x.com/tapvoragames"),("facebook","Facebook","https://www.facebook.com/profile.php?id=61597077075190")]
 MAIL="tapvora.games@gmail.com"
 e=html.escape
@@ -77,7 +80,7 @@ def page(l,path,title,desc,body,og="home",ld=None,nav="",noindex=False,cls="",pl
 <div class="cols"><div class="fb"><a class="brand" href="{home}" aria-label="Tapvora"><img src="/assets/mark.svg" width="44" height="36" alt="" loading="lazy">{WORD}</a><p>{t("footL")}</p></div>
 <div><h2>{t("nav")}</h2>{"".join(f'<a href="{url(l,p)}">{t(k)}</a>' for k,p in NAV)}</div>
 <div><h2>{t("social")}</h2>{"".join(f'<a {ext(u)}>{ic("b-"+k)}{n}</a>' for k,n,u in SOC)}</div>
-<div><h2>{t("contact")}</h2><a {ext(TG)}>{ic("send")}@tapvora_admin</a><a href="mailto:{MAIL}">{ic("mail")}{MAIL}</a></div></div>
+<div><h2>{t("contact")}</h2><a {ext(f"{BOT}?start={l}")}>{ic("bot")}{t("orderBot")}</a><a {ext(TG)}>{ic("send")}@tapvora_admin</a><a href="mailto:{MAIL}">{ic("mail")}{MAIL}</a></div></div>
 <div class="base"><span>© {datetime.date.today().year} Tapvora · <a href="{url(l,"portfolio.html")}">{work.NAME}</a></span><a href="/privacy.html#{l}">{t("privacy")}</a></div>
 </div></footer>
 {f'<script src="{ver("/assets/planet.js")}" defer></script>' if planet else ''}<script src="{ver("/assets/site.js")}" defer></script>
@@ -113,7 +116,7 @@ def phead(title,sub,extra=""):
     return f'<section class="phead">{ORB}<div class="wrap"><h1>{lines([title])}</h1><p class="lead">{e(sub)}</p>{extra}</div></section>'
 def cta(l):
     t=lambda k:e(T[k][l])
-    return f'<section class="wrap"><div class="cta" data-r><div><h2>{t("ctaT")}</h2><p>{t("ctaP")}</p></div><a class="btn p big" href="{url(l,"contact.html")}">{t("contactUs")}{ic("arrow-right")}</a></div></section>'
+    return f'<section class="wrap"><div class="cta" data-r><div><h2>{t("ctaT")}</h2><p>{t("ctaP")}</p></div><div class="btns"><a class="btn p big" {ext(f"{BOT}?start={l}")}>{ic("send")}{t("orderBot")}</a><a class="btn o big" href="{url(l,"contact.html")}">{t("contactUs")}</a></div></div></section>'
 def clip(k,l,cls="",lazy=True):
     v=(OUT/f"assets/video/{k}.mp4") if k else None
     if not k or not v.exists(): return ""
@@ -130,7 +133,9 @@ def share(l):
     return f'<div class="share"><span>{t("share")}</span><button type="button" data-share="li" aria-label="LinkedIn"><i class="inb" aria-hidden="true"></i></button><button type="button" data-share="tg" aria-label="Telegram">{ic("b-telegram")}</button><button type="button" data-share="x" aria-label="X">{ic("b-x")}</button><button type="button" data-share="fb" aria-label="Facebook">{ic("b-facebook")}</button><button type="button" class="cp" data-share="copy" data-done="{t("copied")}">{ic("link")}<b>{t("copy")}</b></button></div>'
 def newslist(l,items):
     return '<div class="nlist">'+"".join(f'<a class="nrow" data-r href="{url(l,"news/"+n["slug"]+".html")}"><span class="nimg"><img src="{n["cover"].replace(".jpg","-640.jpg")}" alt="" loading="lazy" width="640" height="360"></span><span class="nt"><small>{e(n["category"][l])} · <time datetime="{n["date"]}">{date(l,n["date"])}</time></small><b>{e(n["title"][l])}</b><span>{e(n["summary"][l])}</span></span>{ic("arrow-up-right","ic go")}</a>' for n in items)+'</div>'
-def order(l,name): return TG+"?text="+urllib.parse.quote(T["msg"][l].replace("{}",name))
+KEY={n["en"]:k for (_,xs) in G for (_,n,_,_),k in zip(xs,KEYS)}
+assert len(KEY)==14
+def order(l,n): return f"{BOT}?start={KEY[n["en"]]}_{l}"
 
 def bento(l):
     t=lambda k:e(T[k][l]);d=lambda:f'<div class="demo" aria-hidden="true">'
@@ -184,7 +189,7 @@ for l in LANGS:
         page(l,f"game/{g['slug']}.html",f"{g['title']} — Tapvora Games",g["description"][l],body,nav="games",og=g["slug"],
           ld={"@context":"https://schema.org","@type":"VideoGame","name":g["title"],"url":BASE+url(l,f"game/{g['slug']}.html"),"description":g["description"][l],"gamePlatform":["Web browser"],"applicationCategory":"Game","inLanguage":[x.lower() for x in g["languages"]],"image":f"{BASE}/assets/games/{g['slug']}.jpg","author":{"@type":"Organization","name":"Tapvora","url":BASE+"/"}})
     # ---------- services
-    body=phead(raw("svcT"),raw("svcP"))+'<div class="wrap svc">'+"".join(f'<section class="sg"><h2>{t(k)}</h2><div>'+"".join(f'<article class="sr" data-r><span class="si">{ic(i)}</span><div><h3>{e(n[l])}</h3><p>{e(d[l])}</p></div><p class="res"><small>{t("get")}</small>{e(r[l])}</p><a class="btn o s" {ext(order(l,n[l]))} aria-label="{t("orderBtn")}: {e(n[l])}">{t("orderBtn")}</a></article>' for i,n,d,r in xs)+'</div></section>' for k,xs in G)+'</div>'+steps(l)+f'<section class="wrap faq"><h2 data-r>{t("faqT")}</h2><div>{"".join(f"<details><summary>{e(q[l])}{ic("chevron-down")}</summary><p>{e(a[l])}</p></details>" for q,a in FAQ)}</div></section>'+cta(l)
+    body=phead(raw("svcT"),raw("svcP"))+'<div class="wrap svc">'+"".join(f'<section class="sg"><h2>{t(k)}</h2><div>'+"".join(f'<article class="sr" data-r><span class="si">{ic(i)}</span><div><h3>{e(n[l])}</h3><p>{e(d[l])}</p></div><p class="res"><small>{t("get")}</small>{e(r[l])}</p><a class="btn o s" {ext(order(l,n))} aria-label="{t("orderBtn")}: {e(n[l])}">{t("orderBtn")}</a></article>' for i,n,d,r in xs)+'</div></section>' for k,xs in G)+'</div>'+steps(l)+f'<section class="wrap faq"><h2 data-r>{t("faqT")}</h2><div>{"".join(f"<details><summary>{e(q[l])}{ic("chevron-down")}</summary><p>{e(a[l])}</p></details>" for q,a in FAQ)}</div></section>'+cta(l)
     page(l,"services.html",f"{raw('services')} — Tapvora Studio",raw("studioP"),body,nav="services",og="services",
       ld={"@context":"https://schema.org","@type":"ProfessionalService","name":"Tapvora Studio","url":BASE+url(l,"services.html"),"image":f"{BASE}/assets/og/services-{l}.jpg","address":{"@type":"PostalAddress","addressLocality":"Tashkent","addressCountry":"UZ"},"email":MAIL,"sameAs":["https://t.me/tapvorastudio"],"makesOffer":[{"@type":"Offer","itemOffered":{"@type":"Service","name":n[l],"description":d[l]}} for _,xs in G for _,n,d,_ in xs]})
     # ---------- about
@@ -244,7 +249,7 @@ for l in LANGS:
 <fieldset><legend>{t("f1")}</legend><div class="opts">{opts}</div></fieldset>
 <label>{t("f2")}<textarea id="ft" rows="4" maxlength="900" placeholder="{t("f2h")}"></textarea></label><label>{t("f3")}<input id="fd" maxlength="80" placeholder="{t("f3h")}"></label>
 <div class="btns"><button class="btn p big" type="submit">{ic("send")}{t("send")}</button><button class="btn o" type="button" id="cpm" data-done="{t("copied")}">{ic("copy")}<b>{t("copyMsg")}</b></button></div><p class="fine">{t("sendNote")}</p></form>
-<aside><h2>{t("other")}</h2>{"".join(f'<a class="cl" {a}>{ic(i)}<span><small>{t(k)}</small>{v}</span></a>' for i,k,v,a in [("send","cOrder","@tapvora_admin",ext(TG)),("b-telegram","cStudio","@tapvorastudio",ext("https://t.me/tapvorastudio")),("b-telegram","cGames","@tapvoragames",ext(SOC[0][2])),("mail","cMail",MAIL,f'href="mailto:{MAIL}"')])}
+<aside><h2>{t("other")}</h2>{"".join(f'<a class="cl" {a}>{ic(i)}<span><small>{t(k)}</small>{v}</span></a>' for i,k,v,a in [("bot","cBot","@tapvora_studio_bot",ext(f"{BOT}?start={l}")),("send","cOrder","@tapvora_admin",ext(TG)),("b-telegram","cStudio","@tapvorastudio",ext("https://t.me/tapvorastudio")),("b-telegram","cGames","@tapvoragames",ext(SOC[0][2])),("mail","cMail",MAIL,f'href="mailto:{MAIL}"')])}
 <div class="socs">{"".join(f'<a {ext(u)} aria-label="{n}">{ic("b-"+k)}</a>' for k,n,u in SOC[1:])}</div></aside></section>'''
     page(l,"contact.html",f"{raw('contact')} — Tapvora",raw("contactP"),body,nav="contact")
 

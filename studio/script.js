@@ -95,11 +95,7 @@ w1:"Mobile and browser games.",w2:"An Android game built in Unity.",w2tag:"Prepa
 ctaT:"Describe your project in 2–3 sentences. You'll get a price and timeline within one day."
 }};
 
-var MSG={
-uz:["Salom! \"","\" xizmati bo'yicha yozyapman. Vazifam: "],
-ru:["Здравствуйте! Пишу по услуге «","». Моя задача: "],
-en:["Hello! I'm writing about \"","\". My project: "]
-};
+var SKEY={s1:"sayt",s2:"panel",s3:"dokon",s4:"bot",s5:"play",s6:"maxfiylik",s7:"unity",s8:"mobil",s9:"logo",s10:"kontent",s11:"crm"};
 var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 var desktop=window.matchMedia&&window.matchMedia("(hover: hover) and (min-width: 800px)").matches;
 var main=document.getElementById("main");
@@ -111,11 +107,10 @@ function apply(l){
   document.getElementById("metaDesc").setAttribute("content",d.desc);
   var els=document.querySelectorAll("[data-i18n]");
   for(var i=0;i<els.length;i++){var k=els[i].getAttribute("data-i18n");if(d[k])els[i].textContent=d[k];}
-  var pre=MSG[l]||MSG.uz;
   var sv=document.querySelectorAll("a.svc");
   for(var m=0;m<sv.length;m++){
-    var t=sv[m].querySelector("h3").textContent;
-    sv[m].setAttribute("href","https://t.me/tapvora_admin?text="+encodeURIComponent(pre[0]+t+pre[1]));
+    var k=SKEY[(sv[m].querySelector("h3").getAttribute("data-i18n")||"")];
+    sv[m].setAttribute("href","https://t.me/tapvora_studio_bot?start="+(k?k+"_":"")+l);
   }
   var bs=document.querySelectorAll("[data-lang]");
   for(var j=0;j<bs.length;j++)bs[j].classList.toggle("on",bs[j].getAttribute("data-lang")===l);

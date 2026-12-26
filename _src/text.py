@@ -56,7 +56,7 @@ T={
 # services
 "svcT":L("Biznesingiz uchun raqamli yechimlar","Цифровые решения для вашего бизнеса","Digital solutions for your business"),
 "svcP":L("Narx ish hajmiga bog'liq. Uni ish boshlanishidan oldin kelishamiz.","Цена зависит от объёма работы. Согласуем её до начала.","The price depends on the scope. We agree on it before work starts."),
-"get":L("Natijada","Результат","You get"),"orderBtn":L("Buyurtma berish","Заказать","Order"),
+"get":L("Natijada","Результат","You get"),"orderBtn":L("Buyurtma berish","Заказать","Order"),"orderBot":L("Buyurtma berish","Оставить заказ","Place an order"),"cBot":L("Buyurtma boti","Бот для заказов","Order bot"),
 "g_web":L("Veb","Веб","Web"),"g_auto":L("Bot va integratsiyalar","Боты и интеграции","Bots and integrations"),"g_mob":L("Mobil va o'yinlar","Мобильные и игры","Mobile and games"),"g_brand":L("Brend va kontent","Бренд и контент","Brand and content"),
 "faqT":L("Ko'p beriladigan savollar","Частые вопросы","Common questions"),
 "msg":L("Salom! «{}» xizmati bo'yicha yozyapman. Vazifam: ","Здравствуйте! Пишу по услуге «{}». Моя задача: ","Hello! I'm writing about \"{}\". My project: "),
@@ -79,7 +79,7 @@ T={
 "send":L("Telegramda ochish","Открыть в Telegram","Open in Telegram"),"copyMsg":L("Matnni nusxalash","Скопировать текст","Copy text"),
 "sendNote":L("Xabar sizning Telegramingizda ochiladi, yuborishni o'zingiz bosasiz. Sayt yozganlaringizni saqlamaydi.","Сообщение откроется в вашем Telegram, отправляете вы сами. Сайт не сохраняет то, что вы написали.","The message opens in your Telegram and you press send yourself. This site doesn't store what you write."),
 "m_hi":L("Salom! Loyiha bo'yicha yozyapman.","Здравствуйте! Пишу по поводу проекта.","Hello! I'm writing about a project."),"m_need":L("Kerak","Нужно","Need"),"m_task":L("Vazifa","Задача","Task"),"m_time":L("Muddat","Срок","Timeline"),
-"cStudio":L("Studio kanali","Канал Studio","Studio channel"),"cGames":L("O'yinlar kanali","Канал об играх","Games channel"),"cMail":L("Elektron pochta","Эл. почта","Email"),"cOrder":L("Buyurtma va savollar","Заказы и вопросы","Orders and questions"),
+"cStudio":L("Studio kanali","Канал Studio","Studio channel"),"cGames":L("O'yinlar kanali","Канал об играх","Games channel"),"cMail":L("Elektron pochta","Эл. почта","Email"),"cOrder":L("To'g'ridan-to'g'ri yozish","Написать напрямую","Message directly"),
 "other":L("Boshqa kanallar","Другие каналы","Other channels"),
 "notFound":L("Bu olam hali kashf etilmagan","Этот мир ещё не открыт","This world hasn't been discovered yet"),"nfP":L("Sahifa topilmadi yoki ko'chirilgan.","Страница не найдена или перемещена.","The page is missing or has moved."),"goHome":L("Bosh sahifaga qaytish","Вернуться на главную","Back to home"),
 "footL":L("O'yinlar va raqamli mahsulotlar studiyasi. Toshkent, O'zbekiston.","Студия игр и цифровых продуктов. Ташкент, Узбекистан.","A studio for games and digital products. Tashkent, Uzbekistan."),
