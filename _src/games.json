@@ -1,6 +1,6 @@
 [
  {"id":1,"slug":"astro-dodge","title":"Astro Dodge","genre":"arcade","accent":"#8B6CFF","focus":"66% 50%",
-  "status":"released","playUrl":"/astrododge/","googlePlayUrl":"","googlePlaySoon":true,"trailer":"",
+  "status":"released","playUrl":"/astrododge/","googlePlayUrl":"https://play.google.com/store/apps/details?id=com.tapvoragames.astrododge","googlePlaySoon":false,"trailer":"",
   "platforms":["Web","Android"],"languages":["UZ","RU","EN"],
   "short":{"uz":"Meteor yomg'iri ichidan uchib o'ting.","ru":"Пролетите сквозь метеоритный дождь.","en":"Fly through the meteor storm."},
   "description":{"uz":"Kosmik kemangiz bilan meteorlar orasidan uchib o'ting, tanga va gemlar yig'ing. Tezlik tobora oshadi, bitta xato esa parvozni tugatadi.",

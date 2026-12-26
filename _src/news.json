@@ -1,5 +1,42 @@
 [
  {
+  "slug": "astro-dodge-google-play",
+  "date": "2026-12-26",
+  "category": {
+   "uz": "Yangi o'yin",
+   "ru": "Релиз",
+   "en": "Release"
+  },
+  "cover": "/assets/games/astro-dodge.jpg",
+  "title": {
+   "uz": "Astro Dodge Google Play'da",
+   "ru": "Astro Dodge вышла в Google Play",
+   "en": "Astro Dodge is out on Google Play"
+  },
+  "summary": {
+   "uz": "Birinchi o'yinimizni endi Android telefonga bepul o'rnatish mumkin.",
+   "ru": "Нашу первую игру теперь можно бесплатно установить на Android.",
+   "en": "Our first game can now be installed on Android for free."
+  },
+  "body": {
+   "uz": [
+    "Astro Dodge Google Play'da chiqdi. Bu do'konga chiqqan birinchi o'yinimiz: uni 12 sinovchi 14 kun davomida sinab ko'rdi.",
+    "O'yin bepul, ichida reklama bor. Internetsiz ham o'ynash mumkin, tillari: o'zbek, rus va ingliz.",
+    "3D boss va kemalarning alohida qobiliyatlari hozircha faqat brauzer versiyasida."
+   ],
+   "ru": [
+    "Astro Dodge вышла в Google Play. Это наша первая игра в магазине: 12 тестировщиков проверяли её 14 дней.",
+    "Игра бесплатная, в ней есть реклама. Играть можно и без интернета, языки: узбекский, русский и английский.",
+    "3D-босс и особые способности кораблей пока есть только в браузерной версии."
+   ],
+   "en": [
+    "Astro Dodge is out on Google Play. It is our first game in a store, tested by 12 players over 14 days.",
+    "The game is free and contains ads. You can play offline, in Uzbek, Russian or English.",
+    "The 3D boss and the ships' special abilities are only in the browser version for now."
+   ]
+  }
+ },
+ {
   "slug": "astro-dodge-3d-boss",
   "date": "2026-12-25",
   "category": {

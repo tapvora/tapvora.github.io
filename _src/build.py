@@ -18,7 +18,7 @@ WK,PR,SK,CASE=fix(work.W),fix(work.P),fix(work.SK),fix(work.CASE);OFF=fix(work.O
 ALL=fix(json.loads((SRC/"games.json").read_text()));GAMES=[g for g in ALL if not g.get("teaser")];TEASER=[g for g in ALL if g.get("teaser")]
 NEWS=sorted(fix(json.loads((SRC/"news.json").read_text())),key=lambda n:n["date"],reverse=True)
 TG="https://t.me/tapvora_admin"
-SOC=[("telegram","Telegram","https://t.me/tapvoragames"),("youtube","YouTube","https://www.youtube.com/@tapvoragames"),("instagram","Instagram","https://www.instagram.com/tapvoragames"),("x","X","https://x.com/tapvoragames")]
+SOC=[("telegram","Telegram","https://t.me/tapvoragames"),("youtube","YouTube","https://www.youtube.com/@tapvoragames"),("instagram","Instagram","https://www.instagram.com/tapvoragames"),("x","X","https://x.com/tapvoragames"),("facebook","Facebook","https://www.facebook.com/profile.php?id=61597077075190")]
 MAIL="tapvora.games@gmail.com"
 e=html.escape
 def ver(p): return p+"?v="+hashlib.md5((OUT/p.lstrip("/")).read_bytes()).hexdigest()[:8]
@@ -220,7 +220,7 @@ for l in LANGS:
         c=CASE[p["id"]];g=next((x for x in GAMES if x["slug"]==p.get("game")),None);nx=PR[(i+1)%len(PR)];tx=lambda v:e(v[l] if isinstance(v,dict) else v)
         hero=f"/assets/games/{g['slug']}-1280.jpg" if g else f"/assets/{c['pic'][0]}.jpg";small=hero.replace("-1280.jpg","-640.jpg") if g else hero.replace(".jpg","-640.jpg")
         pics=c["pic"] if g else c["pic"][1:]
-        body=f'''<article class="wk"><header class="wrap"><a class="more bk" href="{url(l,"portfolio.html")}">{ic("arrow-right")}{w("back")}</a><h1>{lines([p["title"]]).replace(".github",".<wbr>github")}</h1><p class="lead">{e(p["text"][l])}</p><div class="btns">{f"""<a class="btn p" href="{g["playUrl"]}">{ic("play")}{w("play")}</a>""" if g else f"""<a class="btn p" href="{url(l,"index.html")}">{w("openS")}{ic("arrow-right")}</a>""" if p.get("web") else ""}<a class="btn o" {ext(TG)}>{ic("send")}{w("write")}</a></div></header>
+        body=f'''<article class="wk"><header class="wrap"><a class="more bk" href="{url(l,"portfolio.html")}">{ic("arrow-right")}{w("back")}</a><h1>{lines([p["title"]]).replace(".github",".<wbr>github")}</h1><p class="lead">{e(p["text"][l])}</p><div class="btns">{f"""<a class="btn p" href="{g["playUrl"]}">{ic("play")}{w("play")}</a>"""+(f"""<a class="btn o" {ext(g["googlePlayUrl"])}>Google Play</a>""" if g["googlePlayUrl"] else "") if g else f"""<a class="btn p" href="{url(l,"index.html")}">{w("openS")}{ic("arrow-right")}</a>""" if p.get("web") else ""}<a class="btn o" {ext(TG)}>{ic("send")}{w("write")}</a></div></header>
 <figure class="wrap whero"><img src="{hero}" srcset="{small} 640w, {hero} 1280w" sizes="(min-width:1280px) 1240px, 100vw" alt="{e(p["title"])}" width="1280" height="720" fetchpriority="high"></figure>
 <dl class="wrap meta"><div><dt>{w("mRole")}</dt><dd>{w(c.get("role") or ("roleV" if g else "roleD"))}</dd></div><div><dt>{w("mEng")}</dt><dd>{", ".join(p["stack"])}</dd></div><div><dt>{w("mPl")}</dt><dd>{c["pl"]}</dd></div><div><dt>{w("mSt")}</dt><dd>{w(c["st"])}</dd></div></dl>
 <section class="wrap goal"><h2 data-r>{w("task")}</h2><p data-r>{e(c["task"][l])}</p></section>
