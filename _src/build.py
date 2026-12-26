@@ -102,7 +102,7 @@ def buttons(g,l,more=True):
     if more: o+=f'<a class="btn o" href="{url(l,"game/"+g["slug"]+".html")}">{t("details")}</a>'
     return f'<div class="btns">{o}</div>'
 def world(g,l,i):
-    return f'''<article class="world" style="--i:{i};--ac:{g["accent"]}">{art(g,sizes="(min-width:1280px) 1240px, 100vw")}<div class="veil"></div>
+    return f'''<article class="world" style="--i:{i};--ac:{g["accent"]}">{art(g,sizes="(min-width:1280px) 1240px, (max-width:640px) 1240px, 100vw")}<div class="veil"></div>
 <div class="wc"><h3>{logo(g)}</h3><p>{e(g["short"][l])}</p>{chips(g,l)}{buttons(g,l)}</div></article>'''
 def mystery(g,l,i,tag="h3"):
     t=lambda k:e(T[k][l])
@@ -200,7 +200,7 @@ for l in LANGS:
         g=next((x for x in GAMES if x["slug"]==p.get("game")),None)
         pics=([(f"/assets/games/{g['slug']}","-1280")] if g else [])+[(f"/assets/{x}","") for x in p["img"]];pics=pics[:3]
         cl=work.CLIP.get(p["id"]);cm=f'<figure data-r class="fc{" ft" if cl=="astro" else ""}">{clip(cl,l)}</figure>' if cl and clip(cl,l) else ""
-        if cm: pics=pics[:1] if cl=="astro" else pics[1:]
+        if cm: pics=pics[1:2] if cl=="astro" else pics[1:]
         im=cm+"".join(f'<figure data-r><img src="{b}{suf}.jpg" srcset="{b}-640.jpg 640w, {b}{suf}.jpg 1280w" sizes="(min-width:1000px) 760px, 100vw" alt="{e(p["title"])}" width="1280" height="720" loading="lazy">{f"<figcaption>{p['cap'][i]}</figcaption>" if p.get("cap",{}).get(i) else ""}</figure>' for i,(b,suf) in enumerate(pics))
         more=f'<a class="btn o" href="{url(l,"work/"+p["id"]+".html")}">{w("how")}{ic("arrow-right")}</a>';act='<div class="btns">'+(f'<a class="btn p" href="{g["playUrl"]}">{ic("play")}{t("play")}</a>' if g else f'<a class="btn p" href="{url(l,"index.html")}">{w("openS")}{ic("arrow-right")}</a>' if p.get("web") else "")+more+'</div>'
         return f'<article class="case many" id="{p["id"]}"><div class="ci"><ul class="chips"><li>{e(p["genre"][l])}</li>{f"""<li class="gp">{w("dev")}</li>""" if p.get("dev") else ""}</ul><h3><a href="{url(l,"work/"+p["id"]+".html")}">{e(p["title"])}</a></h3><p>{e(p["text"][l])}</p><h4>{w("tech")}</h4><ul class="feat">{"".join(f"<li>{ic('check')}<span>{e(x)}</span></li>" for x in p["tech"][l])}</ul><ul class="stk" aria-label="{w("stack")}">{"".join(f"<li>{x}</li>" for x in p["stack"])}</ul>{act}</div><div class="cm">{im}</div></article>'
