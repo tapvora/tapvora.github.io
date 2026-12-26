@@ -25,6 +25,14 @@ W={
 "dev":L("Ishlanmoqda","В разработке","In development"),
 }
 P=[
+{"id":"order-bot","bot":"https://t.me/tapvora_studio_bot","title":"Tapvora Studio Bot","genre":L("Telegram bot","Telegram‑бот","Telegram bot"),"img":["work/bot-1","work/bot-2"],
+ "text":L("Studiya uchun buyurtma boti: mijoz xizmatni tanlaydi, vazifa va muddatni yozadi, men esa tayyor buyurtma kartasini olaman.",
+  "Бот заказов для студии: клиент выбирает услугу, описывает задачу и срок, а я получаю готовую карточку заказа.",
+  "The studio's order bot: a client picks a service, describes the task and deadline, and I receive a ready order card."),
+ "tech":L(["Python'ning standart kutubxonasida, tashqi paketlarsiz","Buyurtma holati tugma bilan o'zgaradi, mijoz bundan darrov xabar topadi","Kartaga yozilgan javob mijozga bot orqali yetib boradi","Mijoz o'z ma'lumotini bitta buyruq bilan o'chira oladi"],
+  ["На стандартной библиотеке Python, без сторонних пакетов","Статус заказа меняется кнопкой, и клиент сразу об этом узнаёт","Ответ на карточку приходит клиенту через бота","Клиент может удалить свои данные одной командой"],
+  ["Built on Python's standard library, with no third-party packages","Order status changes with a button and the client is told right away","A reply to the card reaches the client through the bot","Clients can delete their data with one command"]),
+ "stack":["Python","Telegram Bot API","SQLite"]},
 {"id":"tapvora-website","web":True,"title":"tapvora.github.io","genre":L("Veb-sayt","Веб‑сайт","Website"),"img":["work/site-1","work/site-2","work/site-3"],
  "text":L("Hozir ko'rib turgan saytingiz: o'yinlar katalogi, 14 ta xizmat, portfolio va yangiliklar. Uch tilda ishlaydi, tayyor shablon yoki konstruktorsiz qilingan.",
   "Сайт, на котором вы сейчас находитесь: каталог игр, 14 услуг, портфолио и новости. Работает на трёх языках, сделан без шаблонов и конструкторов.",
@@ -65,7 +73,7 @@ P=[
 SK=[
 (L("Veb","Веб","Web"),["HTML","CSS","JavaScript","WebGL","SEO","GitHub Pages"]),
 (L("O'yin dvigatellari","Игровые движки","Game engines"),["Unity 6","Unreal Engine 5","URP","NavMesh"]),
-(L("Dasturlash","Программирование","Programming"),["C#","C++","JavaScript","Python"]),
+(L("Dasturlash","Программирование","Programming"),["C#","C++","JavaScript","Python","Telegram Bot API"]),
 (L("Multiplayer","Мультиплеер","Multiplayer"),["LAN","TCP","WebSocket","MQTT"]),
 (L("Platformalar","Платформы","Platforms"),["WebGL","Android","Windows"]),
 (L("Nashr va reklama","Релиз и реклама","Release and ads"),["Google Play Console","LevelPlay","AdMob","Yandex Ads"]),
@@ -82,10 +90,17 @@ W.update({
 "screens":L("O'yin ichidan","Кадры из игры","From the game"),"help":L("Sizga ham shunga o'xshash ish kerakmi?","Нужно что‑то похожее?","Need something similar?"),"nextW":L("Keyingi ish","Следующая работа","Next project"),"aiL":L("Sun'iy intellektdan qanday foydalanaman","Как я использую ИИ","How I use AI"),
 })
 CASE={
+"order-bot":{"pic":["work/bot-1","work/bot-2","work/bot-3"],"st":"liveW","role":"roleW","pl":"Telegram",
+ "help":L("Buyurtma, navbat yoki savol-javob uchun Telegram bot qilib bera olaman.","Могу сделать Telegram‑бота для заказов, записи или ответов на вопросы.","I can build a Telegram bot for orders, bookings or common questions."),
+ "task":L("Buyurtmalar oddiy yozishmada yo'qolib ketmasin: har birida xizmat, vazifa, muddat va holat aniq tursin.","Чтобы заказы не терялись в переписке: у каждого есть услуга, задача, срок и статус.","Keep orders from getting lost in chat: each one has a service, a task, a deadline and a status."),
+ "nums":[("14",L("xizmat, 4 yo'nalishda","услуг в 4 направлениях","services in 4 groups")),("3",L("til: o'zbek, rus va ingliz","языка: узбекский, русский и английский","languages: Uzbek, Russian and English")),("24",L("avtomatik sinov","автоматических теста","automated tests"))],
+ "ps":[(L("Internet uzilsa, buyurtma menga yetib kelmay qolishi mumkin edi.","При обрыве связи заказ мог до меня не дойти.","If the connection dropped, an order might never have reached me."),L("Buyurtma avval bazaga yoziladi, keyin yuboriladi. Yetib bormagan karta aloqa tiklangach qayta jo'natiladi.","Заказ сначала записывается в базу, потом отправляется. Недошедшая карточка уходит повторно, когда связь вернётся.","An order is saved to the database first and sent second. A card that didn't get through is sent again once the connection is back.")),
+  (L("Ommaviy botga istalgan odam yoza oladi.","Публичному боту может написать кто угодно.","Anyone can message a public bot."),L("Holatni faqat egasi o'zgartiradi, bot guruhlarda ishlamaydi, ketma-ket xabarlar soni cheklangan. Karta va to'lov ma'lumotini so'ramaydi.","Статус меняет только владелец, в группах бот не работает, частота сообщений ограничена. Данные карт и оплаты он не спрашивает.","Only the owner can change a status, the bot ignores groups and message rates are limited. It never asks for card or payment details.")),
+  (L("Alohida server hozircha ortiqcha xarajat.","Отдельный сервер пока лишний расход.","A dedicated server would be an extra cost for now."),L("Bot o'z kompyuterimda ishlaydi. U o'chiq bo'lsa, Telegram xabarlarni 24 soatgacha saqlaydi va bot yoqilgach javob beradi.","Бот работает на моём компьютере. Если он выключен, Telegram хранит сообщения до 24 часов, и бот отвечает после запуска.","The bot runs on my own computer. While it is off, Telegram keeps messages for up to 24 hours and the bot answers when it is back."))]},
 "tapvora-website":{"pic":["work/site-1","work/site-2","work/site-3"],"st":"liveW","role":"roleW","pl":"Web",
  "help":L("Kompaniya sayti, landing yoki ko'p tilli sayt qilib bera olaman.","Могу сделать сайт компании, лендинг или многоязычный сайт.","I can build a company site, a landing page or a multilingual website."),
  "task":L("O'yinlar, xizmatlar va portfolioni bitta tez saytga jamlash: telefonda ham, kompyuterda ham qulay, uch tilda bir xil to'liq.","Собрать игры, услуги и портфолио на одном быстром сайте: удобном на телефоне и компьютере и одинаково полном на трёх языках.","Bring games, services and a portfolio into one fast site that works well on phones and desktops and is equally complete in three languages."),
- "nums":[("57",L("sahifa bitta manbadan yig'iladi","страниц собирается из одного источника","pages generated from one source")),("3",L("til: o'zbek, rus va ingliz","языка: узбекский, русский и английский","languages: Uzbek, Russian and English")),("6",L("ekran o'lchamida avtomatik tekshiruv","размеров экрана в автоматической проверке","screen sizes checked automatically"))],
+ "nums":[("63",L("sahifa bitta manbadan yig'iladi","страницы собираются из одного источника","pages generated from one source")),("3",L("til: o'zbek, rus va ingliz","языка: узбекский, русский и английский","languages: Uzbek, Russian and English")),("6",L("ekran o'lchamida avtomatik tekshiruv","размеров экрана в автоматической проверке","screen sizes checked automatically"))],
  "ps":[(L("Uch tilda sahifalar tez orada bir-biridan farq qilib qoladi.","Страницы на трёх языках быстро начинают расходиться.","Pages in three languages soon drift apart."),L("Matnlar bitta joyda, uch tilda yonma-yon turadi. Python skripti ulardan barcha sahifani yig'adi, shuning uchun biror til orqada qolmaydi.","Тексты лежат в одном месте, все три языка рядом. Скрипт на Python собирает из них все страницы, поэтому ни один язык не отстаёт.","All texts live in one place with the three languages side by side. A Python script builds every page from them, so no language falls behind.")),
   (L("3D bosh sahifa kuchsiz telefonda sekinlashishi mumkin.","3D на главной может тормозить на слабых телефонах.","A 3D home page can be slow on weak phones."),L("Avval oddiy rasm ko'rinadi, 3D esa imkoni bor qurilmada ustiga chiqadi. Animatsiyani o'chirib qo'yganlar uchun sayt tinch rejimda ishlaydi.","Сначала показывается обычная картинка, а 3D появляется поверх, если устройство справляется. Для тех, кто отключил анимацию, есть спокойный режим.","A still image shows first and the 3D appears on top only if the device can handle it. Visitors who turned animations off get a calm version.")),
   (L("O'nlab sahifani har o'zgarishdan keyin qo'lda tekshirib bo'lmaydi.","Десятки страниц не проверить вручную после каждой правки.","Dozens of pages can't be checked by hand after every change."),L("Avtomatik tekshiruv yozildi: buzilgan havolalar, ekrandan chiqib ketgan matn, juda kichik tugmalar va til almashtirish har yangilanishda sinaladi.","Написана автоматическая проверка: битые ссылки, вылезающий текст, слишком мелкие кнопки и переключение языков проверяются при каждом обновлении.","An automated check covers broken links, overflowing text, buttons that are too small and language switching on every update."))]},
@@ -126,24 +141,24 @@ CASE={
   (L("O'yinni Unreal'dan Unity'ga ko'chirishda sezgi yo'qolmasligi kerak.","При переносе с Unreal на Unity важно не потерять ощущение полёта.","Moving from Unreal to Unity must not lose the feel of flight."),L("Sinalgan fizika qiymatlari hujjatlashtirildi va har tizim uchun Unity'dagi o'rni belgilandi.","Проверенные значения физики задокументированы, для каждой системы определён аналог в Unity.","The tested physics values were documented and every system was mapped to its Unity counterpart."))]},
 }
 for p in P: p["img"]=CASE[p["id"]]["pic"][:3] if p["id"]!="last-signal" else p["img"]
-_o=["astro-dodge","tapvora-website","last-signal","sharp-shooter","silk-road-rumble","royal-run"];P.sort(key=lambda p:_o.index(p["id"]))
+_o=["astro-dodge","tapvora-website","order-bot","last-signal","sharp-shooter","silk-road-rumble","royal-run"];P.sort(key=lambda p:_o.index(p["id"]))
 
 # ---- offers: every promise points to a project that proves it
 W.update({
 "offT":L("Nimada yordam bera olaman","Чем могу помочь","What I can help with"),"offP":L("Qilingan ish bo'lsa, isboti yonida turibdi: ochib ko'ring.","Там, где есть готовая работа, рядом ссылка на неё.","Where I have already done it, the project is linked right next to it."),
 "proof":L("Isboti","Пример","Proof"),"cv":L("CV yuklab olish","Скачать CV","Download CV"),"vid":L("O'yin videosi","Видео игры","Gameplay video"),
  "liveW":L("Ishlayapti","Работает","Live"),"roleW":L("Tuzilma, matnlar, dizayn yo'nalishi, dasturlash, sinov","Структура, тексты, дизайн‑направление, разработка, тестирование","Structure, copy, design direction, development, testing"),"screensW":L("Sayt ko'rinishi","Как выглядит сайт","What it looks like"),"pfD":L("O'yinlar, saytlar va Telegram botlar yaratadigan dasturchi, Toshkent. Loyihalar, ko'nikmalar, CV va aloqa.","Разработчик игр, сайтов и Telegram‑ботов из Ташкента. Проекты, навыки, резюме и контакты.","Software developer of games, websites and Telegram bots in Tashkent. Projects, skills, CV and contacts."),
-"cvAi":L("Kodda Claude Code, 3D modellarda Hyper3D yordam beradi. G'oya, talablar, qaror va sinov menda.","С кодом помогает Claude Code, с 3D Hyper3D. Идея, требования, решения и тестирование на мне.","Claude Code helps with code, Hyper3D with 3D models. Ideas, requirements, decisions and testing are mine."),"openS":L("Saytni ochish","Открыть сайт","Open the site"),
+"cvAi":L("Kodda Claude Code, 3D modellarda Hyper3D yordam beradi. G'oya, talablar, qaror va sinov menda.","С кодом помогает Claude Code, с 3D Hyper3D. Идея, требования, решения и тестирование на мне.","Claude Code helps with code, Hyper3D with 3D models. Ideas, requirements, decisions and testing are mine."),"openB":L("Botni ochish","Открыть бота","Open the bot"),"screensB":L("Bot ko'rinishi","Как выглядит бот","What it looks like"),"openS":L("Saytni ochish","Открыть сайт","Open the site"),
 "offIT":L("Biznes uchun","Для бизнеса","For businesses"),"offG":L("O'yinlar uchun","Для игр","For games"),"det":L("Xizmat haqida","Об услуге","About the service"),
 "eduT":L("O'qish","Учёба","Education"),"eduU":L("Millat Umidi University, Toshkent","Millat Umidi University, Ташкент","Millat Umidi University, Tashkent"),"eduS":L("Talaba","Студент","Student"),
-"cvSum":L("Dasturchi: o'yinlar, veb va Telegram botlar. Uchta o'yinim va studiya saytim ishlayapti, yana ikki o'yin ustida ishlayapman. Onlayn rejim, brauzer va Android versiyalari, ko'p tilli sayt va do'konga chiqarish bo'yicha tajribam bor.",
- "Разработчик ПО: игры, веб и Telegram‑боты. Три мои игры и сайт студии уже работают, ещё две игры в разработке. Есть опыт сетевых режимов, версий для браузера и Android, многоязычных сайтов и подготовки к публикации в магазине.",
- "Software developer: games, web and Telegram bots. Three of my games and my studio website are live, with two more games in development. Hands-on with multiplayer, browser and Android builds, multilingual sites and store release."),
+"cvSum":L("Dasturchi: o'yinlar, veb va Telegram botlar. Uchta o'yinim, studiya saytim va buyurtma botim ishlayapti, yana ikki o'yin ustida ishlayapman. Onlayn rejim, brauzer va Android versiyalari, ko'p tilli sayt va do'konga chiqarish bo'yicha tajribam bor.",
+ "Разработчик ПО: игры, веб и Telegram‑боты. Три мои игры, сайт студии и бот заказов уже работают, ещё две игры в разработке. Есть опыт сетевых режимов, версий для браузера и Android, многоязычных сайтов и подготовки к публикации в магазине.",
+ "Software developer: games, web and Telegram bots. Three of my games, my studio website and an order bot are live, with two more games in development. Hands-on with multiplayer, browser and Android builds, multilingual sites and store release."),
 "cvLive":L("O'ynash","Играть","Play"),
 })
 OFFIT=[
 (L("Sayt yoki landing","Сайт или лендинг","A website or landing page"),L("Telefonda ham qulay, kerak bo'lsa bir necha tilda. Domenga ulash bilan.","Удобный и на телефоне, при необходимости на нескольких языках. С подключением домена.","Comfortable on phones, in several languages if needed, connected to your domain."),"tapvora-website"),
-(L("Telegram bot","Telegram‑бот","A Telegram bot"),L("Buyurtma qabul qilish, savollarga javob va eslatmalar.","Приём заказов, ответы на вопросы и напоминания.","Taking orders, answering questions and sending reminders."),None),
+(L("Telegram bot","Telegram‑бот","A Telegram bot"),L("Buyurtma qabul qilish, savollarga javob va eslatmalar.","Приём заказов, ответы на вопросы и напоминания.","Taking orders, answering questions and sending reminders."),"order-bot"),
 (L("Do'konga chiqarish","Публикация в магазине","Store release"),L("Google Play hisobi, yopiq sinov, maxfiylik sahifasi va imzolangan fayl.","Аккаунт Google Play, закрытый тест, страница приватности и подписанный файл.","Google Play setup, closed testing, a privacy page and the signed build."),"astro-dodge"),
 (L("Yuklanishni tezlashtirish","Ускорение загрузки","Faster loading"),L("Ortiqcha hajmni topish, siqish va rasmlarni yengillashtirish.","Поиск лишнего объёма, сжатие и облегчение картинок.","Finding wasted weight, better compression and lighter images."),"astro-dodge"),
 (L("Real vaqtdagi aloqa","Связь в реальном времени","Real-time connections"),L("Telefon, brauzer va ekran o'rtasida bir zumda almashinadigan ma'lumot.","Мгновенный обмен данными между телефоном, браузером и экраном.","Instant data between a phone, a browser and a big screen."),"silk-road-rumble"),
@@ -168,22 +183,25 @@ W["pause"]=L("Videoni to'xtatish","Остановить видео","Pause video
 W["city"]=L("Toshkent, O'zbekiston","Ташкент, Узбекистан","Tashkent, Uzbekistan")
 # CV bullets: must make sense on their own
 CVB={
-"tapvora-website":L(["O'yinlar, xizmatlar va portfolio jamlangan uch tilli sayt: 57 sahifa bitta manbadan Python skripti bilan yig'iladi.","WebGL'dagi 3D sahna, qidiruv uchun tuzilgan ma'lumotlar, 6 ekran o'lchamida avtomatik tekshiruv."],
- ["Сайт на трёх языках с играми, услугами и портфолио: 57 страниц собирается из одного источника скриптом на Python.","3D‑сцена на WebGL, структурированные данные для поиска, автоматическая проверка на 6 размерах экрана."],
- ["Three-language site for games, services and portfolio: 57 pages generated from one source by a Python script.","WebGL 3D scene, structured data for search and automated checks at six screen sizes."]),
+"order-bot":L(["Uch tilli buyurtma boti: 14 xizmat, buyurtma holati va mijoz bilan yozishma, SQLite baza, 24 ta avtomatik sinov."],
+ ["Бот заказов на трёх языках: 14 услуг, статусы, переписка с клиентом, база SQLite, 24 автоматических теста."],
+ ["Three-language order bot: 14 services, order status, client messaging, an SQLite database and 24 automated tests."]),
+"tapvora-website":L(["O'yinlar, xizmatlar va portfolio jamlangan uch tilli sayt: 63 sahifa bitta manbadan Python skripti bilan yig'iladi.","WebGL'dagi 3D sahna, qidiruv uchun tuzilgan ma'lumotlar, 6 ekran o'lchamida avtomatik tekshiruv."],
+ ["Сайт на трёх языках с играми, услугами и портфолио: 63 страницы собираются из одного источника скриптом на Python.","3D‑сцена на WebGL, структурированные данные для поиска, автоматическая проверка на 6 размерах экрана."],
+ ["Three-language site for games, services and portfolio: 63 pages generated from one source by a Python script.","WebGL 3D scene, structured data for search and automated checks at six screen sizes."]),
 "astro-dodge":L(["Brauzer versiyasi hajmi 40% kamaytirildi: 17,9 MB dan 10,7 MB ga.","Google Play'ga chiqarildi: 12 sinovchi bilan 14 kunlik yopiq sinov, yosh reytingi, maxfiylik hujjatlari.","LevelPlay orqali 4 ta reklama tarmog'i va Yevropa uchun rozilik oynasi (UMP) ulandi."],
  ["Размер браузерной версии уменьшен на 40%: с 17,9 до 10,7 МБ.","Выпущена в Google Play: 14 дней закрытого теста с 12 тестировщиками, возрастной рейтинг, документы о приватности.","Через LevelPlay подключены 4 рекламные сети и окно согласия UMP для Европы."],
  ["Cut the browser download by 40%, from 17.9 MB to 10.7 MB.","Released it on Google Play: 14-day closed test with 12 testers, age rating and privacy documents.","Integrated four ad networks through LevelPlay, plus the UMP consent form for Europe."]),
 "last-signal":L(["Unreal Engine 5'da C++ bilan (taxminan 8 700 qator) samolyot fizikasi, raketalar, missiyalar va LAN co-op yaratildi.","Ochiq relyef va sun'iy yo'ldosh ma'lumotlaridan uchta haqiqiy hudud xaritasi qurildi."],
  ["На Unreal Engine 5 и C++ (около 8 700 строк) созданы физика самолёта, ракеты, миссии и кооператив по LAN.","По открытым данным рельефа и спутниковым снимкам построены карты трёх реальных регионов."],
  ["Built jet physics, missiles, missions and LAN co-op in Unreal Engine 5 with about 8,700 lines of C++.","Turned open elevation and satellite data into maps of three real regions."]),
-"sharp-shooter":L(["Tayyor paketsiz, C# TCP soketlarda LAN multiplayer: jon, zarar va xaridni host hisoblaydi.","O'yinchi uzilsa, o'yin pauzaga o'tadi va u qaytgach o'sha joydan davom etadi.","Qadam va otishni eshitadigan botlar, uch qiyinlik darajasi."],
- ["LAN-мультиплеер без готовых пакетов, на TCP-сокетах C#: здоровье, урон и покупки считает хост.","При отключении игрока матч встаёт на паузу и продолжается с того же места.","Боты, которые слышат шаги и выстрелы, три уровня сложности."],
- ["Host-authoritative LAN multiplayer on raw C# TCP sockets, without a networking package.","The match pauses when a player drops and resumes from the same spot when they return.","Bots that react to footsteps and gunfire, with three difficulty levels."]),
+"sharp-shooter":L(["Tayyor paketsiz, C# TCP soketlarda LAN multiplayer: jon, zarar va xaridni host hisoblaydi.","O'yinchi uzilsa, o'yin pauzaga o'tadi va u qaytgach o'sha joydan davom etadi."],
+ ["LAN-мультиплеер без готовых пакетов, на TCP-сокетах C#: здоровье, урон и покупки считает хост.","При отключении игрока матч встаёт на паузу и продолжается с того же места."],
+ ["Host-authoritative LAN multiplayer on raw C# TCP sockets, without a networking package.","The match pauses when a player drops and resumes from the same spot when they return."]),
 "silk-road-rumble":L(["Telefonlar QR kod va MQTT orqali pultga aylanadigan, beshta mini-o'yinli turnir.","Bo'sh joylarni botlar egallaydi, shuning uchun bir kishi ham o'ynay oladi."],
  ["Турнир из пяти мини-игр, где телефоны становятся геймпадами через QR-код и MQTT.","Свободные места занимают боты, поэтому играть можно и в одиночку."],
  ["A five-game tournament where phones become controllers through a QR code and MQTT.","Bots fill empty seats, so it also works for a single player."]),
-"royal-run":L(["Kompyuter va telefon o'rtasida 4 kishigacha onlayn poyga, brauzerning o'zida.","Xona egasi oynani almashtirganda aloqa uzilishi tuzatildi, 20 soniyagacha qayta ulanish qo'shildi.","Tarmoq kodi uchta haqiqiy serverda 43 ta tekshiruvdan o'tkazildi."],
- ["Онлайн-забег до 4 игроков между компьютером и телефоном прямо в браузере.","Исправлен обрыв связи при переключении вкладки хостом, добавлено переподключение до 20 секунд.","Сетевой код прошёл 43 проверки на трёх реальных серверах."],
- ["In-browser online race for up to four players across computers and phones.","Fixed the connection drop when the host switched tabs and added reconnection for up to 20 seconds.","Ran the network code through 43 checks on three real servers."]),
+"royal-run":L(["Kompyuter va telefon o'rtasida 4 kishigacha onlayn poyga, brauzerning o'zida.","Xona egasi oynani almashtirganda aloqa uzilishi tuzatildi, 20 soniyagacha qayta ulanish qo'shildi."],
+ ["Онлайн-забег до 4 игроков между компьютером и телефоном прямо в браузере.","Исправлен обрыв связи при переключении вкладки хостом, добавлено переподключение до 20 секунд."],
+ ["In-browser online race for up to four players across computers and phones.","Fixed the connection drop when the host switched tabs and added reconnection for up to 20 seconds."]),
 }
