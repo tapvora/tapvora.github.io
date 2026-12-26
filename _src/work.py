@@ -1,30 +1,38 @@
 # Portfolio content. Only facts that can be shown in the projects themselves.
 from text import L
 NAME="Shoxjaxon Ernazarov"
-LINKEDIN=""   # paste the profile address here, the buttons appear by themselves
+LINKEDIN="https://www.linkedin.com/in/shoxjaxon-ernazarov-b0775b437"
 W={
 "nav":L("Portfolio","Портфолио","Portfolio"),
-"role":L("O'yin dasturchisi · Unity va Unreal Engine","Разработчик игр · Unity и Unreal Engine","Game developer · Unity and Unreal Engine"),
-"lead":L("Toshkentda yashayman, Tapvora Games asoschisiman. O'yinni g'oyadan nashrgacha olib boraman: mexanika, multiplayer, brauzer versiyasi va do'konga chiqarish.",
- "Живу в Ташкенте, основатель Tapvora Games. Веду игру от идеи до релиза: механика, мультиплеер, браузерная версия и публикация в магазине.",
- "I live in Tashkent and founded Tapvora Games. I take a game from idea to release: mechanics, multiplayer, the browser version and the store launch."),
+"role":L("Dasturchi · o'yinlar, veb va Telegram botlar","Разработчик ПО · игры, веб и Telegram‑боты","Software Developer · games, web and Telegram bots"),
+"lead":L("Toshkentda yashayman, Tapvora asoschisiman. O'yin va saytlar yarataman, biznes uchun bot va ilova ishlarini olaman. Loyihani g'oyadan ishga tushirishgacha o'zim olib boraman: talablar, dasturlash, sinov va nashr.",
+ "Живу в Ташкенте, основатель Tapvora. Создаю игры и сайты, для бизнеса берусь за ботов и приложения. Веду проект от идеи до запуска: требования, разработка, тестирование и публикация.",
+ "I live in Tashkent and founded Tapvora. I build games and websites, and take on bots and apps for businesses. I run a project from idea to launch: requirements, development, testing and release."),
 "open":L("Ish va hamkorlik takliflariga ochiqman","Открыт к предложениям о работе и сотрудничестве","Open to job offers and collaboration"),
 "write":L("Menga yozish","Написать мне","Message me"),"see":L("Loyihalarni ko'rish","Смотреть проекты","See projects"),
-"projects":L("Loyihalar","Проекты","Projects"),"projectsP":L("Uchtasini hoziroq brauzerda o'ynash mumkin. Ikkitasi ishlanmoqda.","В три можно сыграть прямо сейчас в браузере. Ещё два в разработке.","Three are playable in your browser right now. Two more are in development."),
+"projects":L("Loyihalar","Проекты","Projects"),"projectsP":L("Bitta sayt va beshta o'yin. Uchta o'yinni hoziroq brauzerda ochish mumkin, ikkitasi ishlanmoqda.","Один сайт и пять игр. Три игры можно открыть в браузере прямо сейчас, две в разработке.","One website and five games. Three games open in your browser right now, two are in development."),
 "tech":L("Texnik tomoni","Техническая часть","The technical side"),"stack":L("Texnologiyalar","Технологии","Built with"),
 "skills":L("Nimalar qila olaman","Что я умею","What I can do"),
 "aiT":L("Sun'iy intellekt bilan qanday ishlayman","Как я работаю с ИИ","How I work with AI"),
-"aiP":L("Buni yashirmayman: kod yozishda Claude Code, 3D modellarda Hyper3D yordam beradi. G'oya, talablar, yakuniy qaror va sinov mening zimmamda. Shu usul bitta odamga butun boshli o'yinni oxiriga yetkazish imkonini beradi.",
- "Я этого не скрываю: с кодом помогает Claude Code, с 3D-моделями Hyper3D. Идея, требования, финальные решения и тестирование на мне. Так один человек может довести до конца целую игру.",
- "I don't hide it: Claude Code helps with code and Hyper3D with 3D models. The idea, the requirements, the final decisions and the testing are mine. That is how one person can carry a whole game to the finish."),
+"aiP":L("Buni yashirmayman: kod yozishda (shu saytda ham) Claude Code, 3D modellarda Hyper3D yordam beradi. G'oya, talablar, yakuniy qaror va sinov mening zimmamda. Shu usul bitta odamga butun boshli loyihani oxiriga yetkazish imkonini beradi.",
+ "Я этого не скрываю: с кодом, в том числе этого сайта, помогает Claude Code, с 3D-моделями Hyper3D. Идея, требования, финальные решения и тестирование на мне. Так один человек может довести до конца целый проект.",
+ "I don't hide it: Claude Code helps with code, this website included, and Hyper3D with 3D models. The idea, the requirements, the final decisions and the testing are mine. That is how one person can carry a whole project to the finish."),
 "credits":L("Manbalar","Источники","Credits"),
 "other":L("Sayt, bot yoki ilova kerakmi?","Нужен сайт, бот или приложение?","Need a website, bot or app?"),"otherP":L("O'yinlardan tashqari Tapvora Studio orqali biznes uchun ham ishlayman.","Кроме игр, через Tapvora Studio я работаю и для бизнеса.","Besides games, I also work for businesses through Tapvora Studio."),
-"ctaT":L("Birga o'yin yaratamizmi?","Сделаем игру вместе?","Shall we make a game together?"),"ctaP":L("Jamoangizga dasturchi kerak bo'lsa yoki loyihangiz bo'lsa, yozing.","Если вашей команде нужен разработчик или у вас есть проект, напишите.","If your team needs a developer or you have a project in mind, get in touch."),
-"founder":L("Studiya ortida kim turadi","Кто стоит за студией","Who is behind the studio"),"founderP":L("Tapvora'ni Shoxjaxon Ernazarov yuritadi: Unity va Unreal Engine'da ishlaydigan o'yin dasturchisi.","Tapvora ведёт Шохжахон Эрназаров, разработчик игр на Unity и Unreal Engine.","Tapvora is run by Shoxjaxon Ernazarov, a game developer working in Unity and Unreal Engine."),
+"ctaT":L("Loyihangiz bormi?","Есть проект?","Have a project in mind?"),"ctaP":L("O'yin, sayt yoki bot kerak bo'lsa ham, jamoangizga dasturchi kerak bo'lsa ham, yozing.","Нужна игра, сайт или бот, либо разработчик в команду — напишите.","Whether you need a game, a website or a bot, or a developer for your team, get in touch."),
+"founder":L("Studiya ortida kim turadi","Кто стоит за студией","Who is behind the studio"),"founderP":L("Tapvora'ni Shoxjaxon Ernazarov yuritadi: o'yinlar, saytlar va Telegram botlar ustida ishlaydigan dasturchi.","Tapvora ведёт Шохжахон Эрназаров, разработчик игр, сайтов и Telegram‑ботов.","Tapvora is run by Shoxjaxon Ernazarov, a software developer working on games, websites and Telegram bots."),
 "toWork":L("Portfolioni ko'rish","Смотреть портфолио","See the portfolio"),
 "dev":L("Ishlanmoqda","В разработке","In development"),
 }
 P=[
+{"id":"tapvora-website","web":True,"title":"tapvora.github.io","genre":L("Veb-sayt","Веб‑сайт","Website"),"img":["work/site-1","work/site-2","work/site-3"],
+ "text":L("Hozir ko'rib turgan saytingiz: o'yinlar katalogi, 14 ta xizmat, portfolio va yangiliklar. Uch tilda ishlaydi, tayyor shablon yoki konstruktorsiz qilingan.",
+  "Сайт, на котором вы сейчас находитесь: каталог игр, 14 услуг, портфолио и новости. Работает на трёх языках, сделан без шаблонов и конструкторов.",
+  "The site you are on right now: a game catalogue, 14 services, a portfolio and news. It runs in three languages and was made without a template or site builder."),
+ "tech":L(["Barcha sahifa bitta manbadan yig'iladi: matn bir joyda o'zgarsa, sayt o'zi yangilanadi","Bosh sahifadagi sayyora tayyor 3D kutubxonasiz, WebGL'da","Qidiruv tizimlari uchun: sayt xaritasi, til bog'lamalari, tuzilgan ma'lumotlar","Buyurtma formasi tayyor xabarni Telegram'ga o'tkazadi, serverda shaxsiy ma'lumot saqlanmaydi"],
+  ["Все страницы собираются из одного источника: меняешь текст в одном месте, и сайт обновляется","Планета на главной сделана на WebGL без готовой 3D‑библиотеки","Для поисковиков: карта сайта, связи между языками, структурированные данные","Форма заказа передаёт готовое сообщение в Telegram, личные данные на сервере не хранятся"],
+  ["Every page is generated from one source: change a text once and the site updates","The planet on the home page runs on WebGL without a 3D library","Built for search: sitemap, language links and structured data","The order form hands a ready message to Telegram, so no personal data is stored on a server"]),
+ "stack":["HTML","CSS","JavaScript","WebGL","Python"]},
 {"id":"sharp-shooter","title":"Sharp Shooter","genre":L("Birinchi shaxsdan otishma","Шутер от первого лица","First-person shooter"),"dev":True,"img":["work/sharp-1","work/sharp-2","work/sharp-3"],
  "text":L("Jamoaviy otishma: raundlar, pul, do'kon va botlar. Darslikdagi oddiy loyihadan boshlangan, keyin ikki xarita, yangi qurollar va o'z tarmoq tizimiga ega o'yinga aylandi.",
   "Командный шутер: раунды, деньги, магазин и боты. Начинался как учебный проект, а вырос в игру с двумя картами, новым оружием и собственной сетевой частью.",
@@ -55,11 +63,13 @@ P=[
  "stack":["Unity 6","C#","WebGL","WebSocket"]},
 ]
 SK=[
+(L("Veb","Веб","Web"),["HTML","CSS","JavaScript","WebGL","SEO","GitHub Pages"]),
 (L("O'yin dvigatellari","Игровые движки","Game engines"),["Unity 6","Unreal Engine 5","URP","NavMesh"]),
 (L("Dasturlash","Программирование","Programming"),["C#","C++","JavaScript","Python"]),
 (L("Multiplayer","Мультиплеер","Multiplayer"),["LAN","TCP","WebSocket","MQTT"]),
 (L("Platformalar","Платформы","Platforms"),["WebGL","Android","Windows"]),
 (L("Nashr va reklama","Релиз и реклама","Release and ads"),["Google Play Console","LevelPlay","AdMob","Yandex Ads"]),
+(L("Tizim va ma'lumotlar bazasi (o'qishda)","Системы и базы данных (в учёбе)","Systems and databases (coursework)"),["Linux (Ubuntu)","PostgreSQL","SQL"]),
 (L("Vositalar","Инструменты","Tools"),["Blender","Hyper3D","GitHub","Claude Code"]),
 ]
 CREDITS="Last Signal / So'nggi Signal: Copernicus WorldDEM-30 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under COPERNICUS by the European Union and ESA. Contains modified Copernicus Sentinel data 2023–2024. Unreal: Cesium for Unreal, Bing Maps Aerial, © OpenStreetMap contributors."
@@ -72,6 +82,13 @@ W.update({
 "screens":L("O'yin ichidan","Кадры из игры","From the game"),"help":L("Sizga ham shunga o'xshash ish kerakmi?","Нужно что‑то похожее?","Need something similar?"),"nextW":L("Keyingi ish","Следующая работа","Next project"),"aiL":L("Sun'iy intellektdan qanday foydalanaman","Как я использую ИИ","How I use AI"),
 })
 CASE={
+"tapvora-website":{"pic":["work/site-1","work/site-2","work/site-3"],"st":"liveW","role":"roleW","pl":"Web",
+ "help":L("Kompaniya sayti, landing yoki ko'p tilli sayt qilib bera olaman.","Могу сделать сайт компании, лендинг или многоязычный сайт.","I can build a company site, a landing page or a multilingual website."),
+ "task":L("O'yinlar, xizmatlar va portfolioni bitta tez saytga jamlash: telefonda ham, kompyuterda ham qulay, uch tilda bir xil to'liq.","Собрать игры, услуги и портфолио на одном быстром сайте: удобном на телефоне и компьютере и одинаково полном на трёх языках.","Bring games, services and a portfolio into one fast site that works well on phones and desktops and is equally complete in three languages."),
+ "nums":[("57",L("sahifa bitta manbadan yig'iladi","страниц собирается из одного источника","pages generated from one source")),("3",L("til: o'zbek, rus va ingliz","языка: узбекский, русский и английский","languages: Uzbek, Russian and English")),("6",L("ekran o'lchamida avtomatik tekshiruv","размеров экрана в автоматической проверке","screen sizes checked automatically"))],
+ "ps":[(L("Uch tilda sahifalar tez orada bir-biridan farq qilib qoladi.","Страницы на трёх языках быстро начинают расходиться.","Pages in three languages soon drift apart."),L("Matnlar bitta joyda, uch tilda yonma-yon turadi. Python skripti ulardan barcha sahifani yig'adi, shuning uchun biror til orqada qolmaydi.","Тексты лежат в одном месте, все три языка рядом. Скрипт на Python собирает из них все страницы, поэтому ни один язык не отстаёт.","All texts live in one place with the three languages side by side. A Python script builds every page from them, so no language falls behind.")),
+  (L("3D bosh sahifa kuchsiz telefonda sekinlashishi mumkin.","3D на главной может тормозить на слабых телефонах.","A 3D home page can be slow on weak phones."),L("Avval oddiy rasm ko'rinadi, 3D esa imkoni bor qurilmada ustiga chiqadi. Animatsiyani o'chirib qo'yganlar uchun sayt tinch rejimda ishlaydi.","Сначала показывается обычная картинка, а 3D появляется поверх, если устройство справляется. Для тех, кто отключил анимацию, есть спокойный режим.","A still image shows first and the 3D appears on top only if the device can handle it. Visitors who turned animations off get a calm version.")),
+  (L("O'nlab sahifani har o'zgarishdan keyin qo'lda tekshirib bo'lmaydi.","Десятки страниц не проверить вручную после каждой правки.","Dozens of pages can't be checked by hand after every change."),L("Avtomatik tekshiruv yozildi: buzilgan havolalar, ekrandan chiqib ketgan matn, juda kichik tugmalar va til almashtirish har yangilanishda sinaladi.","Написана автоматическая проверка: битые ссылки, вылезающий текст, слишком мелкие кнопки и переключение языков проверяются при каждом обновлении.","An automated check covers broken links, overflowing text, buttons that are too small and language switching on every update."))]},
 "astro-dodge":{"pic":["work/astro-1"],"st":"liveGP","pl":"Web, Android",
  "help":L("Mobil o'yin, reklama ulash yoki Google Play'ga chiqarishda yordam bera olaman.","Могу помочь с мобильной игрой, подключением рекламы или выпуском в Google Play.","I can help with a mobile game, ad integration or a Google Play release."),
  "task":L("Bir qo'l bilan o'ynaladigan, telefonda ham, brauzerda ham tez ochiladigan arkada qilish va uni do'konga chiqarish.","Сделать аркаду для игры одной рукой, которая быстро открывается и на телефоне, и в браузере, и довести её до магазина.","Build a one-handed arcade game that opens quickly on phones and in the browser, then take it all the way to a store."),
@@ -109,17 +126,35 @@ CASE={
   (L("O'yinni Unreal'dan Unity'ga ko'chirishda sezgi yo'qolmasligi kerak.","При переносе с Unreal на Unity важно не потерять ощущение полёта.","Moving from Unreal to Unity must not lose the feel of flight."),L("Sinalgan fizika qiymatlari hujjatlashtirildi va har tizim uchun Unity'dagi o'rni belgilandi.","Проверенные значения физики задокументированы, для каждой системы определён аналог в Unity.","The tested physics values were documented and every system was mapped to its Unity counterpart."))]},
 }
 for p in P: p["img"]=CASE[p["id"]]["pic"][:3] if p["id"]!="last-signal" else p["img"]
-_o=["astro-dodge","last-signal","sharp-shooter","silk-road-rumble","royal-run"];P.sort(key=lambda p:_o.index(p["id"]))
+_o=["astro-dodge","tapvora-website","last-signal","sharp-shooter","silk-road-rumble","royal-run"];P.sort(key=lambda p:_o.index(p["id"]))
 
 # ---- offers: every promise points to a project that proves it
 W.update({
-"offT":L("Nimada yordam bera olaman","Чем могу помочь","What I can help with"),"offP":L("Har bir gapning isboti bor: yonidagi loyihani ochib ko'ring.","За каждым пунктом стоит готовая работа: откройте проект рядом.","Every point is backed by real work: open the project next to it."),
+"offT":L("Nimada yordam bera olaman","Чем могу помочь","What I can help with"),"offP":L("Qilingan ish bo'lsa, isboti yonida turibdi: ochib ko'ring.","Там, где есть готовая работа, рядом ссылка на неё.","Where I have already done it, the project is linked right next to it."),
 "proof":L("Isboti","Пример","Proof"),"cv":L("CV yuklab olish","Скачать CV","Download CV"),"vid":L("O'yin videosi","Видео игры","Gameplay video"),
-"cvSum":L("O'yin dasturchisi. Uchta o'yinim brauzerda ishlayapti, yana ikkitasi ustida ishlayapman. Onlayn rejim, brauzer va Android versiyalari hamda do'konga chiqarish bo'yicha tajribam bor.",
- "Разработчик игр. Три мои игры уже работают в браузере, ещё над двумя я работаю. Есть опыт сетевых режимов, версий для браузера и Android и подготовки к публикации в магазине.",
- "Game developer with three games live in the browser and two more in development. Hands-on with multiplayer, browser and Android builds, and store release."),
+ "liveW":L("Ishlayapti","Работает","Live"),"roleW":L("Tuzilma, matnlar, dizayn yo'nalishi, dasturlash, sinov","Структура, тексты, дизайн‑направление, разработка, тестирование","Structure, copy, design direction, development, testing"),"screensW":L("Sayt ko'rinishi","Как выглядит сайт","What it looks like"),"pfD":L("O'yinlar, saytlar va Telegram botlar yaratadigan dasturchi, Toshkent. Loyihalar, ko'nikmalar, CV va aloqa.","Разработчик игр, сайтов и Telegram‑ботов из Ташкента. Проекты, навыки, резюме и контакты.","Software developer of games, websites and Telegram bots in Tashkent. Projects, skills, CV and contacts."),
+"cvAi":L("Kodda Claude Code, 3D modellarda Hyper3D yordam beradi. G'oya, talablar, qaror va sinov menda.","С кодом помогает Claude Code, с 3D Hyper3D. Идея, требования, решения и тестирование на мне.","Claude Code helps with code, Hyper3D with 3D models. Ideas, requirements, decisions and testing are mine."),"openS":L("Saytni ochish","Открыть сайт","Open the site"),
+"offIT":L("Biznes uchun","Для бизнеса","For businesses"),"offG":L("O'yinlar uchun","Для игр","For games"),"det":L("Xizmat haqida","Об услуге","About the service"),
+"eduT":L("O'qish","Учёба","Education"),"eduU":L("Millat Umidi University, Toshkent","Millat Umidi University, Ташкент","Millat Umidi University, Tashkent"),"eduS":L("Talaba","Студент","Student"),
+"cvSum":L("Dasturchi: o'yinlar, veb va Telegram botlar. Uchta o'yinim va studiya saytim ishlayapti, yana ikki o'yin ustida ishlayapman. Onlayn rejim, brauzer va Android versiyalari, ko'p tilli sayt va do'konga chiqarish bo'yicha tajribam bor.",
+ "Разработчик ПО: игры, веб и Telegram‑боты. Три мои игры и сайт студии уже работают, ещё две игры в разработке. Есть опыт сетевых режимов, версий для браузера и Android, многоязычных сайтов и подготовки к публикации в магазине.",
+ "Software developer: games, web and Telegram bots. Three of my games and my studio website are live, with two more games in development. Hands-on with multiplayer, browser and Android builds, multilingual sites and store release."),
 "cvLive":L("O'ynash","Играть","Play"),
 })
+OFFIT=[
+(L("Sayt yoki landing","Сайт или лендинг","A website or landing page"),L("Telefonda ham qulay, kerak bo'lsa bir necha tilda. Domenga ulash bilan.","Удобный и на телефоне, при необходимости на нескольких языках. С подключением домена.","Comfortable on phones, in several languages if needed, connected to your domain."),"tapvora-website"),
+(L("Telegram bot","Telegram‑бот","A Telegram bot"),L("Buyurtma qabul qilish, savollarga javob va eslatmalar.","Приём заказов, ответы на вопросы и напоминания.","Taking orders, answering questions and sending reminders."),None),
+(L("Do'konga chiqarish","Публикация в магазине","Store release"),L("Google Play hisobi, yopiq sinov, maxfiylik sahifasi va imzolangan fayl.","Аккаунт Google Play, закрытый тест, страница приватности и подписанный файл.","Google Play setup, closed testing, a privacy page and the signed build."),"astro-dodge"),
+(L("Yuklanishni tezlashtirish","Ускорение загрузки","Faster loading"),L("Ortiqcha hajmni topish, siqish va rasmlarni yengillashtirish.","Поиск лишнего объёма, сжатие и облегчение картинок.","Finding wasted weight, better compression and lighter images."),"astro-dodge"),
+(L("Real vaqtdagi aloqa","Связь в реальном времени","Real-time connections"),L("Telefon, brauzer va ekran o'rtasida bir zumda almashinadigan ma'lumot.","Мгновенный обмен данными между телефоном, браузером и экраном.","Instant data between a phone, a browser and a big screen."),"silk-road-rumble"),
+(L("Qidiruv uchun tayyorlash","Подготовка к поиску","Search setup"),L("Search Console, sayt xaritasi, sarlavhalar va til bog'lamalari.","Search Console, карта сайта, заголовки и связи между языками.","Search Console, a sitemap, page titles and language links."),"tapvora-website"),
+]
+EDU=[
+(L("Dasturlash","Программирование","Programming"),L("Python asoslari, algoritmik masalalar","Основы Python, алгоритмические задачи","Python fundamentals and problem solving")),
+(L("Ma'lumotlar bazasi","Базы данных","Databases"),L("PostgreSQL, SQL so'rovlari","PostgreSQL, SQL‑запросы","PostgreSQL and SQL queries")),
+(L("Tizim administratorligi","Системное администрирование","System administration"),L("Linux (Ubuntu) serverida haftalik amaliy ishlar","Еженедельная практика на сервере Linux (Ubuntu)","Weekly hands-on labs on a Linux (Ubuntu) server")),
+(L("O'yin yaratish","Разработка игр","Game development"),L("Imtihon ishi: Silk Road Rumble","Экзаменационная работа: Silk Road Rumble","Exam project: Silk Road Rumble")),
+]
 OFF=[
 (L("Unity'da o'yin yoki prototip","Игра или прототип на Unity","A Unity game or prototype"),L("G'oyadan o'ynaladigan versiyagacha: mexanika, darajalar, interfeys, saqlash, do'kon.","От идеи до играбельной версии: механика, уровни, интерфейс, сохранения, магазин.","From idea to a playable build: mechanics, levels, UI, saves and an in-game shop."),"astro-dodge"),
 (L("Multiplayer va onlayn rejim","Мультиплеер и онлайн","Multiplayer and online modes"),L("LAN, brauzer va telefon o'rtasidagi aloqa, uzilgan o'yinchining qaytishi.","LAN, связь браузера и телефона, возвращение отключившегося игрока.","LAN, browser-to-phone links and bringing dropped players back."),"royal-run"),
@@ -133,12 +168,15 @@ W["pause"]=L("Videoni to'xtatish","Остановить видео","Pause video
 W["city"]=L("Toshkent, O'zbekiston","Ташкент, Узбекистан","Tashkent, Uzbekistan")
 # CV bullets: must make sense on their own
 CVB={
+"tapvora-website":L(["O'yinlar, xizmatlar va portfolio jamlangan uch tilli sayt: 57 sahifa bitta manbadan Python skripti bilan yig'iladi.","WebGL'dagi 3D sahna, qidiruv uchun tuzilgan ma'lumotlar, 6 ekran o'lchamida avtomatik tekshiruv."],
+ ["Сайт на трёх языках с играми, услугами и портфолио: 57 страниц собирается из одного источника скриптом на Python.","3D‑сцена на WebGL, структурированные данные для поиска, автоматическая проверка на 6 размерах экрана."],
+ ["Three-language site for games, services and portfolio: 57 pages generated from one source by a Python script.","WebGL 3D scene, structured data for search and automated checks at six screen sizes."]),
 "astro-dodge":L(["Brauzer versiyasi hajmi 40% kamaytirildi: 17,9 MB dan 10,7 MB ga.","Google Play'ga tayyorlandi: 12 sinovchi bilan 14 kunlik yopiq sinov, yosh reytingi, maxfiylik hujjatlari.","LevelPlay orqali 4 ta reklama tarmog'i va Yevropa uchun rozilik oynasi (UMP) ulandi."],
  ["Размер браузерной версии уменьшен на 40%: с 17,9 до 10,7 МБ.","Подготовлена к Google Play: 14 дней закрытого теста с 12 тестировщиками, возрастной рейтинг, документы о приватности.","Через LevelPlay подключены 4 рекламные сети и окно согласия UMP для Европы."],
  ["Cut the browser download by 40%, from 17.9 MB to 10.7 MB.","Prepared it for Google Play: 14-day closed test with 12 testers, age rating and privacy documents.","Integrated four ad networks through LevelPlay, plus the UMP consent form for Europe."]),
-"last-signal":L(["Unreal Engine 5'da C++ bilan (taxminan 8 700 qator) samolyot fizikasi, raketalar, missiyalar va LAN co-op yaratildi.","Ochiq relyef va sun'iy yo'ldosh ma'lumotlaridan uchta haqiqiy hudud xaritasi qurildi.","Hozir o'yin Unity 6'da qayta qurilmoqda."],
- ["На Unreal Engine 5 и C++ (около 8 700 строк) созданы физика самолёта, ракеты, миссии и кооператив по LAN.","По открытым данным рельефа и спутниковым снимкам построены карты трёх реальных регионов.","Сейчас игра пересобирается на Unity 6."],
- ["Built jet physics, missiles, missions and LAN co-op in Unreal Engine 5 with about 8,700 lines of C++.","Turned open elevation and satellite data into maps of three real regions.","Now rebuilding the game in Unity 6."]),
+"last-signal":L(["Unreal Engine 5'da C++ bilan (taxminan 8 700 qator) samolyot fizikasi, raketalar, missiyalar va LAN co-op yaratildi.","Ochiq relyef va sun'iy yo'ldosh ma'lumotlaridan uchta haqiqiy hudud xaritasi qurildi."],
+ ["На Unreal Engine 5 и C++ (около 8 700 строк) созданы физика самолёта, ракеты, миссии и кооператив по LAN.","По открытым данным рельефа и спутниковым снимкам построены карты трёх реальных регионов."],
+ ["Built jet physics, missiles, missions and LAN co-op in Unreal Engine 5 with about 8,700 lines of C++.","Turned open elevation and satellite data into maps of three real regions."]),
 "sharp-shooter":L(["Tayyor paketsiz, C# TCP soketlarda LAN multiplayer: jon, zarar va xaridni host hisoblaydi.","O'yinchi uzilsa, o'yin pauzaga o'tadi va u qaytgach o'sha joydan davom etadi.","Qadam va otishni eshitadigan botlar, uch qiyinlik darajasi."],
  ["LAN-мультиплеер без готовых пакетов, на TCP-сокетах C#: здоровье, урон и покупки считает хост.","При отключении игрока матч встаёт на паузу и продолжается с того же места.","Боты, которые слышат шаги и выстрелы, три уровня сложности."],
  ["Host-authoritative LAN multiplayer on raw C# TCP sockets, without a networking package.","The match pauses when a player drops and resumes from the same spot when they return.","Bots that react to footsteps and gunfire, with three difficulty levels."]),
