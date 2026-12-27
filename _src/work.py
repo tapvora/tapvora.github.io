@@ -26,12 +26,12 @@ W={
 }
 P=[
 {"id":"order-bot","bot":"https://t.me/tapvora_studio_bot","title":"Tapvora Studio Bot","genre":L("Telegram bot","Telegram‑бот","Telegram bot"),"img":["work/bot-1","work/bot-2"],
- "text":L("Studiya uchun buyurtma boti: mijoz xizmatni tanlaydi, vazifa va muddatni yozadi, men esa tayyor buyurtma kartasini olaman.",
-  "Бот заказов для студии: клиент выбирает услугу, описывает задачу и срок, а я получаю готовую карточку заказа.",
-  "The studio's order bot: a client picks a service, describes the task and deadline, and I receive a ready order card."),
- "tech":L(["Python'ning standart kutubxonasida, tashqi paketlarsiz","Buyurtma holati tugma bilan o'zgaradi, mijoz bundan darrov xabar topadi","Kartaga yozilgan javob mijozga bot orqali yetib boradi","Mijoz o'z ma'lumotini bitta buyruq bilan o'chira oladi"],
-  ["На стандартной библиотеке Python, без сторонних пакетов","Статус заказа меняется кнопкой, и клиент сразу об этом узнаёт","Ответ на карточку приходит клиенту через бота","Клиент может удалить свои данные одной командой"],
-  ["Built on Python's standard library, with no third-party packages","Order status changes with a button and the client is told right away","A reply to the card reaches the client through the bot","Clients can delete their data with one command"]),
+ "text":L("Studiya uchun buyurtma boti: mijoz xizmatni tanlab, vazifasini yozadi. Men taklif yuboraman, u esa narx, muddat va ishlar ro'yxatiga shu yerda rozi bo'ladi.",
+  "Бот заказов для студии: клиент выбирает услугу и описывает задачу. Я отправляю предложение, а он здесь же соглашается с ценой, сроком и списком работ.",
+  "The studio's order bot: a client picks a service and describes the task. I send an offer, and they accept the price, timeline and scope right there."),
+ "tech":L(["Python'ning standart kutubxonasida, tashqi paketlarsiz","Taklif, oraliq natija, topshirish va tuzatishlar: har bosqich qayd etiladi, mijoz xabar olib turadi","Kartaga yozilgan javob mijozga bot orqali yetib boradi","Mijoz o'z ma'lumotini bitta buyruq bilan o'chira oladi"],
+  ["На стандартной библиотеке Python, без сторонних пакетов","Предложение, промежуточный результат, сдача и правки: каждый этап фиксируется, клиент получает уведомления","Ответ на карточку приходит клиенту через бота","Клиент может удалить свои данные одной командой"],
+  ["Built on Python's standard library, with no third-party packages","Offer, interim result, delivery and revisions: every stage is recorded and the client is notified","A reply to the card reaches the client through the bot","Clients can delete their data with one command"]),
  "stack":["Python","Telegram Bot API","SQLite"]},
 {"id":"tapvora-website","web":True,"title":"tapvora.github.io","genre":L("Veb-sayt","Веб‑сайт","Website"),"img":["work/site-1","work/site-2","work/site-3"],
  "text":L("Hozir ko'rib turgan saytingiz: o'yinlar katalogi, 14 ta xizmat, portfolio va yangiliklar. Uch tilda ishlaydi, tayyor shablon yoki konstruktorsiz qilingan.",
@@ -92,9 +92,10 @@ W.update({
 CASE={
 "order-bot":{"pic":["work/bot-1","work/bot-2","work/bot-3"],"st":"liveW","role":"roleW","pl":"Telegram",
  "help":L("Buyurtma, navbat yoki savol-javob uchun Telegram bot qilib bera olaman.","Могу сделать Telegram‑бота для заказов, записи или ответов на вопросы.","I can build a Telegram bot for orders, bookings or common questions."),
- "task":L("Buyurtmalar oddiy yozishmada yo'qolib ketmasin: har birida xizmat, vazifa, muddat va holat aniq tursin.","Чтобы заказы не терялись в переписке: у каждого есть услуга, задача, срок и статус.","Keep orders from getting lost in chat: each one has a service, a task, a deadline and a status."),
- "nums":[("14",L("xizmat, 4 yo'nalishda","услуг в 4 направлениях","services in 4 groups")),("3",L("til: o'zbek, rus va ingliz","языка: узбекский, русский и английский","languages: Uzbek, Russian and English")),("24",L("avtomatik sinov","автоматических теста","automated tests"))],
- "ps":[(L("Internet uzilsa, buyurtma menga yetib kelmay qolishi mumkin edi.","При обрыве связи заказ мог до меня не дойти.","If the connection dropped, an order might never have reached me."),L("Buyurtma avval bazaga yoziladi, keyin yuboriladi. Yetib bormagan karta aloqa tiklangach qayta jo'natiladi.","Заказ сначала записывается в базу, потом отправляется. Недошедшая карточка уходит повторно, когда связь вернётся.","An order is saved to the database first and sent second. A card that didn't get through is sent again once the connection is back.")),
+ "task":L("Buyurtmalar oddiy yozishmada yo'qolib ketmasin: har birida vazifa, narx, muddat va holat aniq tursin.","Чтобы заказы не терялись в переписке: у каждого есть задача, цена, срок и статус.","Keep orders from getting lost in chat: each one has a task, a price, a deadline and a status."),
+ "nums":[("14",L("xizmat, 4 yo'nalishda","услуг в 4 направлениях","services in 4 groups")),("3",L("til: o'zbek, rus va ingliz","языка: узбекский, русский и английский","languages: Uzbek, Russian and English")),("57",L("avtomatik sinov","автоматических тестов","automated tests"))],
+ "ps":[(L("Ish oxirida «bunday kelishmagandik» degan bahs chiqishi mumkin.","В конце работы может возникнуть спор: «мы так не договаривались».","A job can end in a dispute over what was actually agreed."),L("Ish ro'yxati, narx, muddat va tuzatishlar soni oldindan yoziladi. Mijoz rozi bo'lmaguncha ish boshlanmaydi. Adashib bosilgan qadamni qaytarsa bo'ladi.","Список работ, цена, срок и число правок записываются заранее. Работа не начинается, пока клиент не согласится. Ошибочный шаг можно отменить.","The scope, price, timeline and number of revisions are written down first. Work doesn't start until the client accepts, and a step made by mistake can be undone.")),
+  (L("Internet uzilsa, buyurtma menga yetib kelmay qolishi mumkin edi.","При обрыве связи заказ мог до меня не дойти.","If the connection dropped, an order might never have reached me."),L("Buyurtma avval bazaga yoziladi, keyin yuboriladi. Yetib bormagan karta aloqa tiklangach qayta jo'natiladi.","Заказ сначала записывается в базу, потом отправляется. Недошедшая карточка уходит повторно, когда связь вернётся.","An order is saved to the database first and sent second. A card that didn't get through is sent again once the connection is back.")),
   (L("Ommaviy botga istalgan odam yoza oladi.","Публичному боту может написать кто угодно.","Anyone can message a public bot."),L("Holatni faqat egasi o'zgartiradi, bot guruhlarda ishlamaydi, ketma-ket xabarlar soni cheklangan. Karta va to'lov ma'lumotini so'ramaydi.","Статус меняет только владелец, в группах бот не работает, частота сообщений ограничена. Данные карт и оплаты он не спрашивает.","Only the owner can change a status, the bot ignores groups and message rates are limited. It never asks for card or payment details.")),
   (L("Alohida server hozircha ortiqcha xarajat.","Отдельный сервер пока лишний расход.","A dedicated server would be an extra cost for now."),L("Bot o'z kompyuterimda ishlaydi. U o'chiq bo'lsa, Telegram xabarlarni 24 soatgacha saqlaydi va bot yoqilgach javob beradi.","Бот работает на моём компьютере. Если он выключен, Telegram хранит сообщения до 24 часов, и бот отвечает после запуска.","The bot runs on my own computer. While it is off, Telegram keeps messages for up to 24 hours and the bot answers when it is back."))]},
 "tapvora-website":{"pic":["work/site-1","work/site-2","work/site-3"],"st":"liveW","role":"roleW","pl":"Web",
@@ -183,9 +184,9 @@ W["pause"]=L("Videoni to'xtatish","Остановить видео","Pause video
 W["city"]=L("Toshkent, O'zbekiston","Ташкент, Узбекистан","Tashkent, Uzbekistan")
 # CV bullets: must make sense on their own
 CVB={
-"order-bot":L(["Uch tilli buyurtma boti: 14 xizmat, buyurtma holati va mijoz bilan yozishma, SQLite baza, 24 ta avtomatik sinov."],
- ["Бот заказов на трёх языках: 14 услуг, статусы, переписка с клиентом, база SQLite, 24 автоматических теста."],
- ["Three-language order bot: 14 services, order status, client messaging, an SQLite database and 24 automated tests."]),
+"order-bot":L(["Uch tilli buyurtma boti: 14 xizmat, buyurtma holati va mijoz bilan yozishma, SQLite baza, 57 ta avtomatik sinov."],
+ ["Бот заказов на трёх языках: 14 услуг, статусы, переписка с клиентом, база SQLite, 57 автоматических тестов."],
+ ["Three-language order bot: 14 services, order status, client messaging, an SQLite database and 57 automated tests."]),
 "tapvora-website":L(["O'yinlar, xizmatlar va portfolio jamlangan uch tilli sayt: 63 sahifa bitta manbadan Python skripti bilan yig'iladi.","WebGL'dagi 3D sahna, qidiruv uchun tuzilgan ma'lumotlar, 6 ekran o'lchamida avtomatik tekshiruv."],
  ["Сайт на трёх языках с играми, услугами и портфолио: 63 страницы собираются из одного источника скриптом на Python.","3D‑сцена на WebGL, структурированные данные для поиска, автоматическая проверка на 6 размерах экрана."],
  ["Three-language site for games, services and portfolio: 63 pages generated from one source by a Python script.","WebGL 3D scene, structured data for search and automated checks at six screen sizes."]),
