@@ -15,7 +15,7 @@ def main():
             for x in work.P:
                 c=work.CASE[x["id"]];bl="".join(f"<li>{f(z)}</li>" for z in work.CVB[x["id"]][l])
                 u=f"{base}/work/{x['id']}.html"
-                pr+=f'<article><h3><a href="{u}">{x["title"]}</a><small>{f(x["genre"][l])} · {w("dev" if x.get("dev") else "liveW" if x.get("web") or x.get("bot") else "live")}</small></h3><ul>{bl}</ul><p class="s">{", ".join(x["stack"])}</p></article>'
+                pr+=f'<article><h3><a href="{u}">{x["title"]}</a><small>{f(x["genre"][l])} · {w("dev" if x.get("dev") else "pausedW" if x.get("bot") else "liveW" if x.get("web") else "live")}</small></h3><ul>{bl}</ul><p class="s">{", ".join(x["stack"])}</p></article>'
             sk="".join(f"<dt>{f(a[l])}</dt><dd>{', '.join(v)}</dd>" for a,v in work.SK if a["en"]!="Platforms")
             li=f'<a href="{work.LINKEDIN}">{work.LINKEDIN.split("//")[-1].replace("www.","").strip("/")}</a>' if work.LINKEDIN else ""
             h=f'''<!DOCTYPE html><html lang="{l}"><meta charset="utf-8"><title>{work.NAME} — CV</title><style>

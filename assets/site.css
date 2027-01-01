@@ -288,3 +288,6 @@ aside h2{font-size:1.5rem;margin-bottom:14px}.cl{display:flex;align-items:center
 
 .oh{font-size:clamp(1.5rem,2.4vw,2rem);margin:44px 0 22px}.offs+.oh{margin-top:72px}.sk dd.tx{color:#C3CDDF}.phil .pl .lead{margin-top:18px}
 .wk h1,.nx b{overflow-wrap:anywhere}.wk h1 .ln,.wk h1 .ln>span{white-space:normal}@media(max-width:400px){.wk .nx b{display:block}}
+
+.tgfab{position:fixed;right:16px;bottom:16px;z-index:40;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:#229ED9;color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.35)}.tgfab .ic{width:24px;height:24px;margin:0}@media(min-width:900px){.tgfab{display:none}}
+@media(max-width:899px){.foot{padding-bottom:84px}}

@@ -110,7 +110,7 @@ function apply(l){
   var sv=document.querySelectorAll("a.svc");
   for(var m=0;m<sv.length;m++){
     var k=SKEY[(sv[m].querySelector("h3").getAttribute("data-i18n")||"")];
-    sv[m].setAttribute("href","https://t.me/tapvora_studio_bot?start="+(k?k+"_":"")+l);
+    sv[m].setAttribute("href","https://t.me/tapvora_admin?text="+encodeURIComponent({uz:"Salom! Saytingizdan yozyapman. Xizmat: ",ru:"Здравствуйте! Пишу с вашего сайта. Услуга: ",en:"Hi! I'm writing from your website. Service: "}[l]+sv[m].querySelector("h3").textContent+"."));
   }
   var bs=document.querySelectorAll("[data-lang]");
   for(var j=0;j<bs.length;j++)bs[j].classList.toggle("on",bs[j].getAttribute("data-lang")===l);

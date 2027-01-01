@@ -18,7 +18,8 @@ WK,PR,SK,CASE=fix(work.W),fix(work.P),fix(work.SK),fix(work.CASE);OFF=fix(work.O
 ALL=fix(json.loads((SRC/"games.json").read_text()));GAMES=[g for g in ALL if not g.get("teaser")];TEASER=[g for g in ALL if g.get("teaser")]
 NEWS=sorted(fix(json.loads((SRC/"news.json").read_text())),key=lambda n:n["date"],reverse=True)
 TG="https://t.me/tapvora_admin"
-BOT="https://t.me/tapvora_studio_bot"
+HI={"uz":("Salom! Saytingizdan yozyapman.","Xizmat"),"ru":("Здравствуйте! Пишу с вашего сайта.","Услуга"),"en":("Hi! I'm writing from your website.","Service")}
+def msg(l,s=""): return TG+"?text="+urllib.parse.quote(HI[l][0]+(f" {HI[l][1]}: {s}." if s else ""))
 # bot service keys, in the same order as G in text.py
 KEYS=iter("sayt ilova panel dokon bot tolov crm mobil unity play grafika maxfiylik logo kontent".split())
 SOC=[("telegram","Telegram","https://t.me/tapvoragames"),("youtube","YouTube","https://www.youtube.com/@tapvoragames"),("instagram","Instagram","https://www.instagram.com/tapvoragames"),("x","X","https://x.com/tapvoragames"),("facebook","Facebook","https://www.facebook.com/profile.php?id=61597077075190")]
@@ -80,9 +81,10 @@ def page(l,path,title,desc,body,og="home",ld=None,nav="",noindex=False,cls="",pl
 <div class="cols"><div class="fb"><a class="brand" href="{home}" aria-label="Tapvora"><img src="/assets/mark.svg" width="44" height="36" alt="" loading="lazy">{WORD}</a><p>{t("footL")}</p></div>
 <div><h2>{t("nav")}</h2>{"".join(f'<a href="{url(l,p)}">{t(k)}</a>' for k,p in NAV)}</div>
 <div><h2>{t("social")}</h2>{"".join(f'<a {ext(u)}>{ic("b-"+k)}{n}</a>' for k,n,u in SOC)}</div>
-<div><h2>{t("contact")}</h2><a {ext(f"{BOT}?start={l}")}>{ic("bot")}{t("orderBot")}</a><a {ext(TG)}>{ic("send")}@tapvora_admin</a><a href="mailto:{MAIL}">{ic("mail")}{MAIL}</a></div></div>
+<div><h2>{t("contact")}</h2><a {ext(msg(l))}>{ic("send")}@tapvora_admin</a><a href="mailto:{MAIL}">{ic("mail")}{MAIL}</a></div></div>
 <div class="base"><span>© {datetime.date.today().year} Tapvora · <a href="{url(l,"portfolio.html")}">{work.NAME}</a></span><a href="/privacy.html#{l}">{t("privacy")}</a></div>
 </div></footer>
+<a class="tgfab" {ext(msg(l))} aria-label="{t("cOrder")}">{ic("send")}</a>
 {f'<script src="{ver("/assets/planet.js")}" defer></script>' if planet else ''}<script src="{ver("/assets/site.js")}" defer></script>
 </body>
 </html>
@@ -116,7 +118,7 @@ def phead(title,sub,extra=""):
     return f'<section class="phead">{ORB}<div class="wrap"><h1>{lines([title])}</h1><p class="lead">{e(sub)}</p>{extra}</div></section>'
 def cta(l):
     t=lambda k:e(T[k][l])
-    return f'<section class="wrap"><div class="cta" data-r><div><h2>{t("ctaT")}</h2><p>{t("ctaP")}</p></div><div class="btns"><a class="btn p big" {ext(f"{BOT}?start={l}")}>{ic("send")}{t("orderBot")}</a><a class="btn o big" href="{url(l,"contact.html")}">{t("contactUs")}</a></div></div></section>'
+    return f'<section class="wrap"><div class="cta" data-r><div><h2>{t("ctaT")}</h2><p>{t("ctaP")}</p></div><div class="btns"><a class="btn p big" {ext(msg(l))}>{ic("send")}{t("orderBot")}</a><a class="btn o big" href="{url(l,"contact.html")}">{t("contactUs")}</a></div></div></section>'
 def clip(k,l,cls="",lazy=True):
     v=(OUT/f"assets/video/{k}.mp4") if k else None
     if not k or not v.exists(): return ""
@@ -135,7 +137,7 @@ def newslist(l,items):
     return '<div class="nlist">'+"".join(f'<a class="nrow" data-r href="{url(l,"news/"+n["slug"]+".html")}"><span class="nimg"><img src="{n["cover"].replace(".jpg","-640.jpg")}" alt="" loading="lazy" width="640" height="360"></span><span class="nt"><small>{e(n["category"][l])} · <time datetime="{n["date"]}">{date(l,n["date"])}</time></small><b>{e(n["title"][l])}</b><span>{e(n["summary"][l])}</span></span>{ic("arrow-up-right","ic go")}</a>' for n in items)+'</div>'
 KEY={n["en"]:k for (_,xs) in G for (_,n,_,_),k in zip(xs,KEYS)}
 assert len(KEY)==14
-def order(l,n): return f"{BOT}?start={KEY[n["en"]]}_{l}"
+def order(l,n): return msg(l,n[l])
 
 def bento(l):
     t=lambda k:e(T[k][l]);d=lambda:f'<div class="demo" aria-hidden="true">'
@@ -207,32 +209,32 @@ for l in LANGS:
         cl=work.CLIP.get(p["id"]);cm=f'<figure data-r class="fc{" ft" if cl=="astro" else ""}">{clip(cl,l)}</figure>' if cl and clip(cl,l) else ""
         if cm: pics=pics[1:2] if cl=="astro" else pics[1:]
         im=cm+"".join(f'<figure data-r><img src="{b}{suf}.jpg" srcset="{b}-640.jpg 640w, {b}{suf}.jpg 1280w" sizes="(min-width:1000px) 760px, 100vw" alt="{e(p["title"])}" width="1280" height="720" loading="lazy">{f"<figcaption>{p['cap'][i]}</figcaption>" if p.get("cap",{}).get(i) else ""}</figure>' for i,(b,suf) in enumerate(pics))
-        more=f'<a class="btn o" href="{url(l,"work/"+p["id"]+".html")}">{w("how")}{ic("arrow-right")}</a>';act='<div class="btns">'+(f'<a class="btn p" href="{g["playUrl"]}">{ic("play")}{t("play")}</a>' if g else f'<a class="btn p" href="{url(l,"index.html")}">{w("openS")}{ic("arrow-right")}</a>' if p.get("web") else f'<a class="btn p" {ext(p["bot"])}>{ic("send")}{w("openB")}</a>' if p.get("bot") else "")+more+'</div>'
+        more=f'<a class="btn o" href="{url(l,"work/"+p["id"]+".html")}">{w("how")}{ic("arrow-right")}</a>';act='<div class="btns">'+(f'<a class="btn p" href="{g["playUrl"]}">{ic("play")}{t("play")}</a>' if g else f'<a class="btn p" href="{url(l,"index.html")}">{w("openS")}{ic("arrow-right")}</a>' if p.get("web") else "")+more+'</div>'
         return f'<article class="case many" id="{p["id"]}"><div class="ci"><ul class="chips"><li>{e(p["genre"][l])}</li>{f"""<li class="gp">{w("dev")}</li>""" if p.get("dev") else ""}</ul><h3><a href="{url(l,"work/"+p["id"]+".html")}">{e(p["title"])}</a></h3><p>{e(p["text"][l])}</p><h4>{w("tech")}</h4><ul class="feat">{"".join(f"<li>{ic('check')}<span>{e(x)}</span></li>" for x in p["tech"][l])}</ul><ul class="stk" aria-label="{w("stack")}">{"".join(f"<li>{x}</li>" for x in p["stack"])}</ul>{act}</div><div class="cm">{im}</div></article>'
     def offs(h,xs): return f'<h3 class="oh" data-r>{w(h)}</h3><div class="offs">'+"".join(f"""<a class="off" data-r href="{url(l,"work/"+k+".html" if k else "services.html")}"><h4>{e(a[l])}</h4><p>{e(b[l])}</p><span>{w("proof")+": "+next(x["title"] for x in PR if x["id"]==k) if k else w("det")}{ic("arrow-right")}</span></a>""" for a,b,k in xs)+'</div>'
     strip="".join(f'<img src="/assets/{x}-640.jpg" alt="" width="640" height="360">' for x in["work/silk-1","work/signal-1","work/astro-1","work/sharp-1","work/royal-1","work/signal-2"])
-    body=f'''<section class="who"><div class="wrap wg"><div><p class="place">{w("role")}</p><h1>{lines(work.NAME.split(" "))}</h1><p class="lead">{w("lead")}</p><div class="btns"><a class="btn p" href="#projects">{w("see")}</a><a class="btn o" {ext(TG)}>{ic("send")}{w("write")}</a><a class="btn o" href="{cvu(l)}" download>{ic("download")}{w("cv")}</a>{li}</div><p class="avail">{w("open")}</p></div><div class="reel">{clip("silk",l,"wide")}{clip("astro",l,"tall")}</div></div><div class="strip" aria-hidden="true"><div>{strip}</div><div>{strip}</div></div></section>
+    body=f'''<section class="who"><div class="wrap wg"><div><p class="place">{w("role")}</p><h1>{lines(work.NAME.split(" "))}</h1><p class="lead">{w("lead")}</p><div class="btns"><a class="btn p" href="#projects">{w("see")}</a><a class="btn o" {ext(msg(l))}>{ic("send")}{w("write")}</a><a class="btn o" href="{cvu(l)}" download>{ic("download")}{w("cv")}</a>{li}</div><p class="avail">{w("open")}</p></div><div class="reel">{clip("silk",l,"wide")}{clip("astro",l,"tall")}</div></div><div class="strip" aria-hidden="true"><div>{strip}</div><div>{strip}</div></div></section>
 <section class="wrap" id="projects"><div class="sh"><h2 data-r>{w("projects")}</h2><p class="lead" data-r>{w("projectsP")}</p></div>{"".join(case(p) for p in PR)}</section>
 <section class="wrap"><div class="sh"><h2 data-r>{w("offT")}</h2><p class="lead" data-r>{w("offP")}</p></div>{offs("offIT",OFFIT)}{offs("offG",OFF)}</section>
 <section class="wrap phil"><div class="pl"><h2 data-r>{w("skills")}</h2></div><dl class="sk">{"".join(f"""<div data-r><dt>{e(a[l])}</dt><dd>{"".join(f"<span>{x}</span>" for x in b)}</dd></div>""" for a,b in SK)}</dl></section>
 <section class="wrap phil"><div class="pl"><h2 data-r>{w("eduT")}</h2><p class="lead" data-r>{w("eduU")}<br>{w("eduS")}</p></div><dl class="sk">{"".join(f"""<div data-r><dt>{e(a[l])}</dt><dd class="tx">{e(b[l])}</dd></div>""" for a,b in EDU)}</dl></section>
 {steps(l)}
 <section class="wrap duo" id="ai"><article data-r><h2>{w("aiT")}</h2><p>{w("aiP")}</p></article><article data-r><h2>{w("other")}</h2><p>{w("otherP")}</p><a class="more" href="{url(l,"services.html")}">{t("allServices")}{ic("arrow-right")}</a></article></section>
-<section class="wrap"><div class="cta" data-r><div><h2>{w("ctaT")}</h2><p>{w("ctaP")}</p></div><div class="btns"><a class="btn p big" {ext(TG)}>{ic("send")}{w("write")}</a><a class="btn o big" href="mailto:{MAIL}">{ic("mail")}{t("cMail")}</a>{li}</div></div><p class="cred"><b>{w("credits")}.</b> {e(work.CREDITS)}</p></section>'''
+<section class="wrap"><div class="cta" data-r><div><h2>{w("ctaT")}</h2><p>{w("ctaP")}</p></div><div class="btns"><a class="btn p big" {ext(msg(l))}>{ic("send")}{w("write")}</a><a class="btn o big" href="mailto:{MAIL}">{ic("mail")}{t("cMail")}</a>{li}</div></div><p class="cred"><b>{w("credits")}.</b> {e(work.CREDITS)}</p></section>'''
     page(l,"portfolio.html",f"{work.NAME} — {WK['role'][l]}",WK["pfD"][l],body,nav="portfolio",og="portfolio",otype="profile",
       ld={"@context":"https://schema.org","@type":"ProfilePage","mainEntity":{"@type":"Person","name":work.NAME,"jobTitle":"Software and Game Developer","affiliation":{"@type":"CollegeOrUniversity","name":"Millat Umidi University"},"url":BASE+url(l,"portfolio.html"),"email":MAIL,"address":{"@type":"PostalAddress","addressLocality":"Tashkent","addressCountry":"UZ"},"knowsAbout":["Web development","JavaScript","Python","Unity","Unreal Engine","C#","C++","Multiplayer","WebGL"],"worksFor":{"@type":"Organization","name":"Tapvora","url":BASE+"/"},"sameAs":[x for x in[work.LINKEDIN] if x]}})
     for i,p in enumerate(PR):
         c=CASE[p["id"]];g=next((x for x in GAMES if x["slug"]==p.get("game")),None);nx=PR[(i+1)%len(PR)];tx=lambda v:e(v[l] if isinstance(v,dict) else v)
         hero=f"/assets/games/{g['slug']}-1280.jpg" if g else f"/assets/{c['pic'][0]}.jpg";small=hero.replace("-1280.jpg","-640.jpg") if g else hero.replace(".jpg","-640.jpg")
         pics=c["pic"] if g else c["pic"][1:]
-        body=f'''<article class="wk"><header class="wrap"><a class="more bk" href="{url(l,"portfolio.html")}">{ic("arrow-right")}{w("back")}</a><h1>{lines([p["title"]]).replace(".github",".<wbr>github")}</h1><p class="lead">{e(p["text"][l])}</p><div class="btns">{f"""<a class="btn p" href="{g["playUrl"]}">{ic("play")}{w("play")}</a>"""+(f"""<a class="btn o" {ext(g["googlePlayUrl"])}>Google Play</a>""" if g["googlePlayUrl"] else "") if g else f"""<a class="btn p" href="{url(l,"index.html")}">{w("openS")}{ic("arrow-right")}</a>""" if p.get("web") else f"""<a class="btn p" {ext(p["bot"])}>{ic("send")}{w("openB")}</a>""" if p.get("bot") else ""}<a class="btn o" {ext(TG)}>{ic("send")}{w("write")}</a></div></header>
+        body=f'''<article class="wk"><header class="wrap"><a class="more bk" href="{url(l,"portfolio.html")}">{ic("arrow-right")}{w("back")}</a><h1>{lines([p["title"]]).replace(".github",".<wbr>github")}</h1><p class="lead">{e(p["text"][l])}</p><div class="btns">{f"""<a class="btn p" href="{g["playUrl"]}">{ic("play")}{w("play")}</a>"""+(f"""<a class="btn o" {ext(g["googlePlayUrl"])}>Google Play</a>""" if g["googlePlayUrl"] else "") if g else f"""<a class="btn p" href="{url(l,"index.html")}">{w("openS")}{ic("arrow-right")}</a>""" if p.get("web") else ""}<a class="btn o" {ext(msg(l))}>{ic("send")}{w("write")}</a></div></header>
 <figure class="wrap whero"><img src="{hero}" srcset="{small} 640w, {hero} 1280w" sizes="(min-width:1280px) 1240px, 100vw" alt="{e(p["title"])}" width="1280" height="720" fetchpriority="high"></figure>
 <dl class="wrap meta"><div><dt>{w("mRole")}</dt><dd>{w(c.get("role") or ("roleV" if g else "roleD"))}</dd></div><div><dt>{w("mEng")}</dt><dd>{", ".join(p["stack"])}</dd></div><div><dt>{w("mPl")}</dt><dd>{c["pl"]}</dd></div><div><dt>{w("mSt")}</dt><dd>{w(c["st"])}</dd></div></dl>
 <section class="wrap goal"><h2 data-r>{w("task")}</h2><p data-r>{e(c["task"][l])}</p></section>
 <section class="wrap nums">{"".join(f"<div data-r><b>{tx(a)}</b><span>{tx(b)}</span></div>" for a,b in c["nums"])}</section>
 <section class="wrap"><h2 class="ps" data-r>{w("probs")}</h2>{"".join(f"""<div class="pbl" data-r><div><small>{w("pb")}</small><h3>{e(a[l])}</h3></div><div><small>{w("sl")}</small><p>{e(b[l])}</p></div></div>""" for a,b in c["ps"])}</section>
 <section class="wrap"><h2 class="ps" data-r>{w("screensW" if p.get("web") else "screensB" if p.get("bot") else "screens")}</h2>{f"""<figure class="wclip{" ft" if work.CLIP.get(p["id"])=="astro" else ""}" data-r>{clip(work.CLIP.get(p["id"]),l)}</figure>""" if clip(work.CLIP.get(p["id"]),l) else ""}<div class="gal n{len(pics)}">{"".join(f"""<figure data-r><img src="/assets/{x}.jpg" srcset="/assets/{x}-640.jpg 640w, /assets/{x}.jpg 1280w" sizes="(min-width:900px) 760px, 100vw" alt="{e(p["title"])}" width="1280" height="720" loading="lazy">{"<figcaption>Unreal Engine 5</figcaption>" if "-ue-" in x else ""}</figure>""" for x in pics)}</div>{f"""<p class="cred">{e(work.CREDITS)}</p>""" if p["id"]=="last-signal" else ""}<div class="wsh">{share(l)}<a class="more" href="{url(l,"portfolio.html")}#ai">{w("aiL")}</a></div></section>
-<section class="wrap"><div class="cta" data-r><div><h2>{w("help")}</h2><p>{e(c["help"][l])}</p></div><div class="btns"><a class="btn p big" {ext(TG)}>{ic("send")}{w("write")}</a>{li}</div></div></section>
+<section class="wrap"><div class="cta" data-r><div><h2>{w("help")}</h2><p>{e(c["help"][l])}</p></div><div class="btns"><a class="btn p big" {ext(msg(l))}>{ic("send")}{w("write")}</a>{li}</div></div></section>
 <section class="wrap"><a class="nx" href="{url(l,"work/"+nx["id"]+".html")}"><small>{w("nextW")}</small><b>{e(nx["title"])}{ic("arrow-right")}</b></a></section></article>'''
         page(l,f"work/{p['id']}.html",f"{p['title']}: {WK['how'][l].lower()} — {work.NAME}",p["text"][l],body,nav="portfolio",og="work-"+p["id"],otype="article",
           ld={"@context":"https://schema.org","@type":"CreativeWork","name":p["title"],"url":BASE+url(l,f"work/{p['id']}.html"),"description":p["text"][l],"image":BASE+hero,"inLanguage":l,"creator":{"@type":"Person","name":work.NAME,"url":BASE+url(l,"portfolio.html")}})
@@ -249,7 +251,7 @@ for l in LANGS:
 <fieldset><legend>{t("f1")}</legend><div class="opts">{opts}</div></fieldset>
 <label>{t("f2")}<textarea id="ft" rows="4" maxlength="900" placeholder="{t("f2h")}"></textarea></label><label>{t("f3")}<input id="fd" maxlength="80" placeholder="{t("f3h")}"></label>
 <div class="btns"><button class="btn p big" type="submit">{ic("send")}{t("send")}</button><button class="btn o" type="button" id="cpm" data-done="{t("copied")}">{ic("copy")}<b>{t("copyMsg")}</b></button></div><p class="fine">{t("sendNote")}</p></form>
-<aside><h2>{t("other")}</h2>{"".join(f'<a class="cl" {a}>{ic(i)}<span><small>{t(k)}</small>{v}</span></a>' for i,k,v,a in [("bot","cBot","@tapvora_studio_bot",ext(f"{BOT}?start={l}")),("send","cOrder","@tapvora_admin",ext(TG)),("b-telegram","cStudio","@tapvorastudio",ext("https://t.me/tapvorastudio")),("b-telegram","cGames","@tapvoragames",ext(SOC[0][2])),("mail","cMail",MAIL,f'href="mailto:{MAIL}"')])}
+<aside><h2>{t("other")}</h2>{"".join(f'<a class="cl" {a}>{ic(i)}<span><small>{t(k)}</small>{v}</span></a>' for i,k,v,a in [("send","cOrder","@tapvora_admin",ext(msg(l))),("b-telegram","cStudio","@tapvorastudio",ext("https://t.me/tapvorastudio")),("b-telegram","cGames","@tapvoragames",ext(SOC[0][2])),("mail","cMail",MAIL,f'href="mailto:{MAIL}"')])}
 <div class="socs">{"".join(f'<a {ext(u)} aria-label="{n}">{ic("b-"+k)}</a>' for k,n,u in SOC[1:])}</div></aside></section>'''
     page(l,"contact.html",f"{raw('contact')} — Tapvora",raw("contactP"),body,nav="contact")
 
